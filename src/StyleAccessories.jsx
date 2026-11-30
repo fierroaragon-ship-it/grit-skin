@@ -10,7 +10,7 @@ export default function StyleAccessories({ lang, search }) {
   const partners = stylePartners.filter(brand => brand.id !== 'lacoste' || visible);
   return <section className="section style-accessories" id="estilo-y-accesorios" aria-labelledby="style-title">
     <p className="kicker">GRIT SKIN · {spanish ? 'TIENDA' : 'SHOP'}</p>
-    <h2 id="style-title">{spanish ? 'Estilo y accesorios' : 'Style and accessories'}</h2>
+    <h2 id="style-title">{spanish ? 'Marcas y promociones' : 'Brands and promotions'}</h2>
     {import.meta.env.DEV && simulated !== null && <p className="style-preview" role="status">{spanish ? 'Vista de desarrollo · Fecha simulada (America/Mexico_City): ' : 'Development preview · Simulated date (America/Mexico_City): '}{new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Mexico_City', dateStyle: 'long', timeStyle: 'short' }).format(simulated)}</p>}
     <div className={`style-grid${partners.length === 1 ? ' style-grid-single' : ''}`}>
       {partners.map(brand => {

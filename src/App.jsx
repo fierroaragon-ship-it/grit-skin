@@ -132,12 +132,24 @@ function ProductFeature({ product, lang, t, detail = false }) {
 }
 function ProductCard({ product, lang, t }) {
   const photo = product.photos[0];
+  const href = `/producto/${product.slug}`;
   return <article className="product-card" id={product.slug}>
-    <Link href={`/producto/${product.slug}`}><Photo src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" compactError={product.accessory} /><p className="kicker">{categories.find(category => category.id === product.category)?.name} · {product.brand}</p><h3>{product.name[lang]}</h3></Link>
-    {product.officialName && product.officialName !== product.name[lang] && <p>{product.officialName}</p>}
-    <p>{product.hook[lang]}</p><Link className="text-link" href={`/producto/${product.slug}`}>{lang === 'es' ? 'Ver ficha del producto' : 'View product details'} →</Link><StoreLink product={product} t={t} />
+    <Link className="product-card-photo" href={href} aria-label={product.name[lang]}>
+      <Photo src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" decoding="async" compactError />
+    </Link>
+    <div className="product-card-copy">
+      <p className="kicker">{product.brand}</p>
+      <h3><Link href={href}>{product.name[lang]}</Link></h3>
+      {product.model && <p className="product-card-model">{product.model} · {product.color[lang]}</p>}
+      <p className="product-card-description">{product.hook[lang]}</p>
+      <div className="product-card-actions">
+        <StoreLink product={product} t={t} />
+        <Link className="text-link" href={href}>{lang === 'es' ? 'Ver detalles' : 'View details'} →</Link>
+      </div>
+    </div>
   </article>;
 }
+
 function CategoryNavigation({ lang }) {
   return <nav className="category-navigation" aria-label={lang === 'es' ? 'Categorías de la tienda' : 'Shop categories'}>{categories.map(category => <Link key={category.id} className="button outline" href={`/${category.id}`}>{category.name} →</Link>)}</nav>;
 }
@@ -175,8 +187,8 @@ function Catalog({ lang, t, category, search }) {
     window.dispatchEvent(new PopStateEvent('popstate'));
   }
   function reset() { history.replaceState({}, '', import.meta.env.DEV ? withDevelopmentDate(location.pathname, location.search, true) : location.pathname); window.dispatchEvent(new PopStateEvent('popstate')); }
-  return <section className="catalog section" id="catalogo" aria-labelledby="catalog-title">
-    <div className="section-top"><div><p className="kicker">{t.selection}</p><h2 id="catalog-title">{category?.name || (location.pathname === '/' ? (lang === 'es' ? 'Esenciales para tu rutina' : 'Essentials for your routine') : t.catalog)}</h2></div><span className="count" aria-live="polite">{shown.length} {t.results}</span></div>
+  return <section className={category ? "catalog section" : "catalog section shop-catalog"} id="catalogo" aria-labelledby="catalog-title">
+    <div className="section-top"><div><h2 id="catalog-title">{category?.name || (lang === 'es' ? 'Productos' : 'Products')}</h2></div><span className="count" aria-live="polite">{shown.length} {t.results}</span></div>
     {category && <p className="category-description">{category.description[lang]}</p>}
     {needs.length > 0 && <div className="needs"><p className="filter-heading">{lang === 'es' ? 'Explora por necesidad' : 'Explore by need'}</p><div className="need-options"><button type="button" aria-pressed={!need} onClick={() => update('need', '')}>{lang === 'es' ? 'Todas' : 'All'}</button>{needs.map(item => <button type="button" key={item.id} aria-pressed={need === item.id} onClick={() => update('need', item.id)}>{item.label[lang]}</button>)}</div></div>}
     <form className="filters" role="search" onSubmit={e => e.preventDefault()}><label>{t.search}<div className="search-field"><span aria-hidden="true">⌕</span><input type="search" value={query} placeholder={t.placeholder} onChange={e => update('q', e.target.value)} /></div></label><label>{t.filter}<select value={selected} onChange={e => update('category', e.target.value)} disabled={Boolean(category)}><option value="">{t.all}</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label></form>
@@ -209,13 +221,14 @@ function TemuBenefits({ lang }) {
     <p className="temu-disclosure">{spanish ? 'Podemos recibir una comisión si compras desde estos enlaces.' : 'We may earn a commission if you buy through these links.'}</p></div>
   </section>;
 }
-function EbookFeature({ lang }) {
+function EbookFeature({ lang, shop = false }) {
   const spanish = lang === 'es';
-  return <section className="section ebook-section" id="cuidado-360" aria-labelledby="ebook-title">
-    <p className="kicker">{spanish ? 'APRENDER A TU RITMO · EBOOK' : 'LEARN AT YOUR OWN PACE · EBOOK'}</p>
+  const Title = shop ? 'h3' : 'h2';
+  return <section className="section ebook-section" id="cuidado-360" aria-labelledby={shop ? "shop-books-title" : "ebook-title"}>
+    {shop ? <h2 id="shop-books-title">{spanish ? 'Libros' : 'Books'}</h2> : <p className="kicker">{spanish ? 'APRENDER A TU RITMO · EBOOK' : 'LEARN AT YOUR OWN PACE · EBOOK'}</p>}
     <article className="ebook-card">
       <div className="ebook-cover"><img src="/images/cuidado-360-hombres-portada.png" alt={spanish ? 'Portada original de Cuidado 360° para hombres, de Ángel Valdez' : 'Original cover of Cuidado 360° para hombres, by Ángel Valdez'} width="512" height="800" loading="lazy" decoding="async" /></div>
-      <div className="ebook-copy"><p className="kicker">{spanish ? 'LECTURA PARA TU RUTINA' : 'READING FOR YOUR ROUTINE'}</p><h2 id="ebook-title">Cuidado 360° para hombres.</h2><p className="ebook-author">{spanish ? 'Por Ángel Valdez' : 'By Ángel Valdez'}</p><p className="ebook-description">{spanish ? 'Recetas, tips y rutinas para el cuidado de la piel y el cabello' : 'Recipes, tips and routines for skin and hair care'}</p><a className="button primary" href="https://go.hotmart.com/J108158867M" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="ebook-purchase-note">{spanish ? 'Ver libro en Hotmart' : 'View book on Hotmart'} <span aria-hidden="true">↗</span></a><p id="ebook-purchase-note" className="ebook-purchase-note">{spanish ? 'La compra se realiza en Hotmart. Consulta allí el precio vigente.' : 'Purchases take place on Hotmart. Check the current price there.'}</p><p className="ebook-affiliate">{spanish ? 'Podemos recibir una comisión si compras desde estos enlaces.' : 'We may earn a commission if you buy through these links.'}</p></div>
+      <div className="ebook-copy"><p className="kicker">{spanish ? 'LECTURA PARA TU RUTINA' : 'READING FOR YOUR ROUTINE'}</p><Title id="ebook-title">Cuidado 360° para hombres.</Title><p className="ebook-author">{spanish ? 'Por Ángel Valdez' : 'By Ángel Valdez'}</p><p className="ebook-description">{spanish ? 'Recetas, tips y rutinas para el cuidado de la piel y el cabello' : 'Recipes, tips and routines for skin and hair care'}</p><a className="button primary" href="https://go.hotmart.com/J108158867M" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="ebook-purchase-note">{spanish ? 'Ver libro en Hotmart' : 'View book on Hotmart'} <span aria-hidden="true">↗</span></a><p id="ebook-purchase-note" className="ebook-purchase-note">{spanish ? 'La compra se realiza en Hotmart. Consulta allí el precio vigente.' : 'Purchases take place on Hotmart. Check the current price there.'}</p><p className="ebook-affiliate">{spanish ? 'Podemos recibir una comisión si compras desde estos enlaces.' : 'We may earn a commission if you buy through these links.'}</p></div>
     </article>
   </section>;
 }
@@ -282,7 +295,7 @@ export default function App() {
   return <><a className="skip-link" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a><div className="announcement">{lang === 'es' ? 'Cuidado personal. Esenciales. Buenas decisiones.' : 'Personal care. Essentials. Thoughtful choices.'}</div><Header lang={lang} setLang={setLang} page={page} path={path} t={t} />
     <main id="contenido">
       {page.type === 'home' && <><section className="hero"><picture className="hero-picture"><source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" /><img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} /></picture><div className="hero-shade" aria-hidden="true" /><div className="hero-copy"><p className="kicker">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.intro}</p><div className="hero-actions"><a href="#categorias" className="button primary">{t.explore} <span aria-hidden="true">↓</span></a><a href="/tienda" className="button hero-secondary">{lang === 'es' ? 'Ver catálogo' : 'View catalog'} <span aria-hidden="true">→</span></a></div></div><span className="hero-caption">GRIT SKIN / EVERYDAY GRIT</span></section><MotionRibbons lang={lang} /><section className="section categories" id="categorias"><p className="kicker">{lang === 'es' ? 'ELIGE TU CAMINO' : 'CHOOSE YOUR WAY'}</p><h2>{t.categories}</h2><p className="muted">{t.categoryIntro}</p><CategoryBlocks lang={lang} /></section><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
-      {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><div className="section"><CategoryNavigation lang={lang} /></div><Catalog t={t} lang={lang} search={search} /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
+      {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><Catalog t={t} lang={lang} search={search} /><EbookFeature lang={lang} shop /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
       {page.type === 'category' && <><div className={`page-intro section ${page.category.id === 'skin-care' ? 'category-intro-preview' : ''}`}><Link className="text-link" href="/">{t.home} /</Link><p className="kicker">GRIT SKIN · {page.category.number}</p><h1>{page.category.name}</h1><p>{page.category.description[lang]}</p><Photo className="category-page-cover" src={page.category.image} alt={page.category.imageAlt[lang]} width={page.category.imageWidth} height={page.category.imageHeight} loading="lazy" /><CategoryHost lang={lang} category={page.category} /></div>{products.some(product => product.category === page.category.id) && <Catalog t={t} lang={lang} category={page.category} search={search} />}{categoryGuides[page.category.id] && <CategoryGuide category={page.category} lang={lang} />}</>}
       {page.type === 'about' && <About lang={lang} t={t} />}
       {page.type === 'host' && <><Host t={t} /><section className="section host-guide-link"><p className="kicker">HAMBURGUESO</p><h2>{lang === 'es' ? 'Un consejo y seguimos.' : 'A quick tip before you go.'}</h2><Link className="button primary" href="/rutinas-y-guias">{t.guides} →</Link></section></>}

@@ -34,7 +34,11 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.ok(pages.get('/').indexOf('id="categorias"') < pages.get('/').indexOf('id="marcas-inicio"'));
       assert.ok(pages.get('/').includes('href="/tienda" class="button hero-secondary"'));
       for (const product of products) assert.ok(!pages.get('/').includes(`id="${product.slug}"`));
-      assert.ok(pages.get('/tienda').includes('class="category-navigation"'));
+      const shop = pages.get('/tienda');
+      assert.equal((shop.match(/class="product-grid"/g) || []).length, 1);
+      assert.ok(!shop.includes('class="category-navigation"'));
+      assert.ok(shop.indexOf('id="cuidado-360"') > shop.lastIndexOf('class="product-card"'));
+      assert.ok(shop.includes('https://go.hotmart.com/J108158867M'));
       const guides = new Set();
       for (const category of categories) {
         const html = pages.get(`/${category.id}`);

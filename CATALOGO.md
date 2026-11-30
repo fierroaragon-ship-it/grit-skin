@@ -160,3 +160,16 @@ Se reutilizan tarjetas y fichas existentes. Cada ficha nueva incluye nombre, mod
 Procedencia y límites en `public/images/accessories-source.md`: especificaciones mexicanas verificadas para Lacoste y organizador Adidas; la gorra tiene confirmados modelo/nombre/color, pero no composición, medidas o funciones en la versión accesible. No se extrapolan características. La discrepancia oficial de ranuras de la cartera se indica sin inventar una resolución. Fotografías Adidas originales descargadas e inspeccionadas; Lacoste conserva URLs exactas remotas tras HTTP 403 en descarga. Las fotos nuevas usan contain, dimensiones de presentación explícitas y estado de error compacto sin altura mínima.
 
 Validación: 27 pruebas y build correctos, enlaces y anclas internas en ES/EN, categorías sin duplicados, filtros y afiliados exactos. No se pudo verificar visualmente la carga de las páginas: el navegador sigue fallando con Cannot redefine property: process. Hero, banners, portadas y archivos personales conservados; sin commit, push ni deploy.
+
+## Afiliados Awin pendientes de incorporación
+
+| Anunciante | ID en Awin |
+| --- | --- |
+| SmartBuyGlasses MX | 128565 |
+| Simbye | 107814 |
+
+Para dar de alta cada anunciante se necesita el enlace de seguimiento generado
+en la cuenta Awin de GritSkin para el destino en México. Para incorporar fichas a
+la tienda, proporcionar los productos o planes aprobados, su enlace de seguimiento
+individual y sus imágenes oficiales autorizadas. Las promociones requieren el
+material oficial y sus condiciones y fechas de vigencia.

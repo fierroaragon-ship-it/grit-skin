@@ -608,7 +608,7 @@ html { scroll-padding-top: 82px; }
 .home-style { background: var(--ivory); }
 .home-style .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .grit-community { background: var(--detail-cream); }
-.grit-community img { width: min(100%, 980px); height: auto; border-radius: 12px; filter: brightness(1.045) contrast(1.025); }
+.grit-community img { width: min(100%, 1060px); height: auto; margin-inline: auto; border-radius: 12px; filter: brightness(1.045) contrast(1.025); }
 .host-welcome { background: var(--ink); color: var(--ivory); border-color: var(--grit-pink); }
 .host-welcome h2 { color: var(--grit-pink); }
 .host-welcome .welcome-copy p { text-transform: uppercase; font-family: var(--display); line-height: 1.14; }

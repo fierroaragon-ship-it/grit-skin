@@ -86,14 +86,11 @@ test('pages render in both languages with real images, working destinations and 
         if (pathname.startsWith('/producto/')) assert.ok(html.includes(lang === 'es' ? 'Producto no disponible' : 'Product unavailable'));
         if (['/skin-care', '/grooming', '/mens-essentials', '/smart-finds'].includes(pathname)) assert.ok(html.includes('class="host-note"'), 'category host intro');
         if (pathname === '/') {
-          const heroImage = html.match(/<img[^>]*class="hero-photo"[^>]*>/)[0];
-          assert.ok(heroImage.includes('src="/images/grit-hero-ten-men-workshop.png"'), 'approved ten-person cover');
-          assert.ok(heroImage.includes('loading="eager"'), 'hero must not be lazy-loaded');
-          assert.ok(heroImage.includes('width="2100"') && heroImage.includes('height="749"'), 'space reserved before image download');
-          assert.ok(html.includes('srcSet="/images/grit-hero-ten-men-workshop.webp"'));
-          assert.match(html, /<img class="hero-retouch" src="\/images\/grit-hero-neck-retouch\.png" width="140" height="98" alt="" aria-hidden="true"/);
-          assert.ok(existsSync('public/images/grit-hero-workers.png'), 'previous photograph retained');
-          assert.ok(!heroImage.includes('hidden') && !heroImage.includes('opacity:0'), 'hero rendered immediately');
+          const community = html.match(/<section class="section grit-community"[\s\S]*?<\/section>/)[0];
+          assert.match(community, /src="\/images\/grit-hero-ten-men-workshop\.webp" width="2100" height="749"/);
+          assert.ok(!html.includes('class="hero-retouch"'));
+          assert.ok(existsSync('public/images/grit-hero-ten-men-workshop.png'));
+          assert.ok(html.includes('src="/images/grit-logo.png"'));
         }
         if (pathname === '/hamburgueso') assert.ok(html.includes(lang === 'es' ? 'Hamburgueso pa’ los compas.' : 'Hamburgueso, for the amigos.'));
         assert.ok(html.includes(lang === 'es' ? 'enlaces de afiliados' : 'affiliate links'));

@@ -29,24 +29,25 @@ test('compact listings, distinct category guides and internal destinations in bo
       }
       assert.ok(!pages.get('/').includes('role="search"'));
       const home = pages.get('/');
-      assert.match(home, /grit-hero-ten-men-workshop\.png[\s\S]+?<\/section><section id="marcas-afiliadas"/);
-      assert.ok(home.includes('id="travel-title"'));
-      assert.ok(home.includes('src="/images/travik-logo.png" alt="Travik"'));
-      assert.ok(home.includes('src="/images/hamburgueso/hamburgueso-motocicleta.png"'));
-      assert.ok(home.includes(lang === 'es' ? 'Hamburgueso en su motocicleta' : 'Hamburgueso on his motorcycle'));
-      assert.ok(home.includes('https://simbye.com/'));
-      assert.ok(home.includes('https://www.xcaret.com/'));
-      assert.ok(home.includes('https://www.temptationresorts.com/'));
-      assert.equal((home.match(/class="product-grid"/g) || []).length, 1);
-      assert.ok(home.includes('href="#catalogo" class="button primary"'));
-      const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
-      assert.ok(hero.includes(lang === 'es' ? 'Cuidado real.' : 'Real care.'));
-      assert.ok(hero.includes(lang === 'es' ? 'GRIT SKIN · PARA LA VIDA REAL' : 'GRIT SKIN · FOR REAL LIFE'));
-      assert.ok(hero.includes(lang === 'es' ? 'Explorar productos' : 'Explore products'));
-      assert.equal((hero.match(/<a\s/g) || []).length, 2);
-      assert.ok(hero.includes('href="/tienda" class="button hero-secondary"'));
+      const hero = home.match(/<section class="face-hero"[\s\S]*?<\/section>/)[0];
+      assert.ok(hero.includes(lang === 'es' ? 'TU CARA' : 'YOUR FACE'));
+      assert.ok(hero.includes(lang === 'es' ? 'Ver cuidado facial' : 'Shop facial care'));
+      assert.ok(hero.includes('href="#catalogo"'));
+      for (const product of publicProducts.filter(product => product.category === 'skin-care')) {
+        assert.ok(hero.includes(product.photos[0].src));
+      }
+      const ride = home.match(/<section class="moto-belt"[\s\S]*?<\/section>/)[0];
+      assert.ok(ride.includes('href="/hamburgueso"'));
+      assert.ok(ride.includes('aria-controls="moto-track"'));
+      assert.ok(ride.includes('hamburgueso-motocicleta.png'));
+      assert.ok(ride.includes('moto-rear') && ride.includes('moto-front'));
+      assert.ok(home.indexOf('class="moto-belt"') < home.indexOf('id="catalogo"'));
+      assert.ok(home.indexOf('id="catalogo"') < home.indexOf('id="home-style-title"'));
+      for (const url of ['https://travik.app', 'https://simbye.com/', 'https://www.xcaret.com/', 'https://www.temptationresorts.com/', 'https://www.kiwi.com/']) {
+        assert.ok(home.includes(url), url);
+      }
       const ribbon = home.match(/<section id="marcas-afiliadas"[\s\S]*?<\/section>/)[0];
-      for (const brand of ['Terez &amp; Honor', 'Adidas', 'Lacoste', 'SmartBuyGlasses', 'Temptation', 'Xcaret', 'Kiwi', 'Simbye', 'WAU', 'Lapert', 'Temu']) {
+      for (const brand of ['Terez &amp; Honor', 'Adidas', 'Lacoste', 'SmartBuyGlasses', 'Temptation', 'Xcaret', 'Kiwi', 'Simbye', 'WAU', 'Lapert', 'Travik', 'Temu']) {
         assert.ok(ribbon.includes(brand), brand);
       }
       assert.ok(home.indexOf('id="cuidado-360"') > home.lastIndexOf('class="product-card"'));

@@ -8,8 +8,8 @@ import { withDevelopmentDate } from './data/developmentNavigation.js';
 import { categories, publicProducts, host, availableNeeds, filterProducts, externalUrl, resolvePage } from './data/catalog.js';
 
 const texts = {
-  es: { shop: 'Tienda', guides: 'Rutinas y guías', aboutPage: 'Sobre Gritskin', home: 'Inicio', host: 'Hamburgueso y sus consejos', menu: 'Abrir menú', close: 'Cerrar menú', eyebrow: 'GRIT SKIN · PARA LA VIDA REAL', title: 'Cuidado real.', intro: 'Cuidado personal, esenciales y hallazgos prácticos para hombres que viven a su manera. Un lugar para descubrir. Tú eliges dónde comprar.', explore: 'Explorar productos', meet: 'Conoce a Hamburgueso', selection: 'EL CATÁLOGO GRIT', catalog: 'Explora la selección', search: 'Buscar productos', placeholder: 'Nombre, característica o tienda…', all: 'Todas las categorías', filter: 'Categoría', preparing: 'Selección en preparación', preparingText: 'Estamos preparando el catálogo. Aquí encontrarás productos y enlaces confirmados, con información clara para elegir a tu ritmo.', noResults: 'No encontramos coincidencias', noResultsText: 'Prueba con otra búsqueda o cambia la categoría.', reset: 'Limpiar filtros', results: 'productos', affiliate: 'Transparencia ante todo', notice: 'Este sitio utiliza enlaces de afiliados. Si compras a través de ellos, Gritskin puede recibir una comisión sin costo adicional para ti. La compra, el precio y la disponibilidad se consultan en la tienda de destino.', footer: 'Cuidado real. Elecciones con criterio.', external: 'Compras directamente en la tienda de destino.', hostLabel: 'TU ANFITRIÓN', welcome: 'Soy Hamburgueso. Ponte cómodo.', hostIntro: 'Aquí venimos a cuidarnos sin complicarnos. Te acompaño a explorar el catálogo y comparto ideas breves para el día a día. El buen humor viene incluido.', hostQuote: '“Tu rutina puede ser corta. La lista de excusas, también.”', tipsTitle: 'Un poco de cuidado. Cero drama.', tips: [['Empieza sencillo', 'Una rutina que puedes mantener le gana a diez pasos que abandonas el lunes.'], ['Compra con una razón', 'Antes de abrir otro enlace, piensa qué necesitas. Tu cajón de cosas olvidadas te lo agradecerá.'], ['Lee antes de elegir', 'Revisa características, instrucciones y condiciones en la tienda. El botón no se va a escapar.']], back: 'Volver al inicio', missing: 'Esta página no está disponible', missingText: 'Puedes seguir explorando las categorías de Gritskin.', productMissing: 'Producto no disponible', productMissingText: 'Este producto no forma parte de la selección confirmada. Explora las categorías para conocer el estado del catálogo.', view: 'Ver producto', offer: 'Ver oferta', at: 'en', details: 'Características', destination: 'Tienda de destino', noLink: 'Enlace de compra en preparación', noPhoto: 'Fotografía pendiente', hostPhoto: 'El retrato de Hamburgueso llegará pronto.', about: 'Hecho para días de verdad.', aboutText: 'Gritskin nace de la vida entre obra, logística y oficina. El cuidado personal también tiene lugar en los días largos: con información sencilla y decisiones propias.' },
-  en: { shop: 'Shop', guides: 'Routines & guides', aboutPage: 'About Gritskin', home: 'Home', host: 'Hamburgueso & his tips', menu: 'Open menu', close: 'Close menu', eyebrow: 'GRIT SKIN · FOR REAL LIFE', title: 'Real care.', intro: 'Personal care, essentials and practical finds for men living life their way. A place to discover. You choose where to shop.', explore: 'Explore products', meet: 'Meet Hamburgueso', selection: 'THE GRIT CATALOG', catalog: 'Explore the selection', search: 'Search products', placeholder: 'Name, feature or store…', all: 'All categories', filter: 'Category', preparing: 'Selection in progress', preparingText: 'We’re preparing the catalog. You’ll find confirmed products and links here, with clear information to help you choose at your own pace.', noResults: 'No matches found', noResultsText: 'Try another search or change the category.', reset: 'Clear filters', results: 'products', affiliate: 'Transparency comes first', notice: 'This site uses affiliate links. If you buy through them, Gritskin may earn a commission at no additional cost to you. Check the destination store for purchases, pricing and availability.', footer: 'Real care. Thoughtful choices.', external: 'You buy directly from the destination store.', hostLabel: 'YOUR HOST', welcome: 'I’m Hamburgueso. Make yourself at home.', hostIntro: 'We’re here to take care of ourselves without overcomplicating things. I’ll help you explore the catalog and share quick ideas for everyday life. Good humor included.', hostQuote: '“Your routine can be short. Your list of excuses can be, too.”', tipsTitle: 'A little care. Zero drama.', tips: [['Keep it simple', 'A routine you can keep beats ten steps you give up on Monday.'], ['Shop with a reason', 'Before opening another link, think about what you need. Your drawer of forgotten things will thank you.'], ['Read before choosing', 'Check features, instructions and store terms. The button isn’t going anywhere.']], back: 'Back to home', missing: 'This page is unavailable', missingText: 'Keep exploring the Gritskin categories.', productMissing: 'Product unavailable', productMissingText: 'This product is not part of the confirmed selection. Explore the categories to see the catalog’s status.', view: 'View product', offer: 'View offer', at: 'at', details: 'Features', destination: 'Destination store', noLink: 'Purchase link in preparation', noPhoto: 'Photo pending', hostPhoto: 'Hamburgueso’s portrait is coming soon.', about: 'Made for real days.', aboutText: 'Gritskin comes from life across construction, logistics and the office. Personal care belongs in long days, too: with simple information and choices of your own.' }
+  es: { shop: 'Tienda', guides: 'Rutinas y guías', aboutPage: 'Sobre Gritskin', home: 'Inicio', host: 'Hamburgueso y sus consejos', menu: 'Abrir menú', close: 'Cerrar menú', meet: 'Conoce a Hamburgueso', selection: 'EL CATÁLOGO GRIT', catalog: 'Explora la selección', search: 'Buscar productos', placeholder: 'Nombre, característica o tienda…', all: 'Todas las categorías', filter: 'Categoría', preparing: 'Selección en preparación', preparingText: 'Estamos preparando el catálogo. Aquí encontrarás productos y enlaces confirmados, con información clara para elegir a tu ritmo.', noResults: 'No encontramos coincidencias', noResultsText: 'Prueba con otra búsqueda o cambia la categoría.', reset: 'Limpiar filtros', results: 'productos', affiliate: 'Transparencia ante todo', notice: 'Este sitio utiliza enlaces de afiliados. Si compras a través de ellos, Gritskin puede recibir una comisión sin costo adicional para ti. La compra, el precio y la disponibilidad se consultan en la tienda de destino.', footer: 'Cuidado real. Elecciones con criterio.', external: 'Compras directamente en la tienda de destino.', hostLabel: 'TU ANFITRIÓN', welcome: 'Soy Hamburgueso. Ponte cómodo.', hostIntro: 'Aquí venimos a cuidarnos sin complicarnos. Te acompaño a explorar el catálogo y comparto ideas breves para el día a día. El buen humor viene incluido.', hostQuote: '“Tu rutina puede ser corta. La lista de excusas, también.”', tipsTitle: 'Un poco de cuidado. Cero drama.', tips: [['Empieza sencillo', 'Una rutina que puedes mantener le gana a diez pasos que abandonas el lunes.'], ['Compra con una razón', 'Antes de abrir otro enlace, piensa qué necesitas. Tu cajón de cosas olvidadas te lo agradecerá.'], ['Lee antes de elegir', 'Revisa características, instrucciones y condiciones en la tienda. El botón no se va a escapar.']], back: 'Volver al inicio', missing: 'Esta página no está disponible', missingText: 'Puedes seguir explorando las categorías de Gritskin.', productMissing: 'Producto no disponible', productMissingText: 'Este producto no forma parte de la selección confirmada. Explora las categorías para conocer el estado del catálogo.', view: 'Ver producto', offer: 'Ver oferta', at: 'en', details: 'Características', destination: 'Tienda de destino', noLink: 'Enlace de compra en preparación', noPhoto: 'Fotografía pendiente', hostPhoto: 'El retrato de Hamburgueso llegará pronto.', about: 'Hecho para días de verdad.', aboutText: 'Gritskin nace de la vida entre obra, logística y oficina. El cuidado personal también tiene lugar en los días largos: con información sencilla y decisiones propias.' },
+  en: { shop: 'Shop', guides: 'Routines & guides', aboutPage: 'About Gritskin', home: 'Home', host: 'Hamburgueso & his tips', menu: 'Open menu', close: 'Close menu', meet: 'Meet Hamburgueso', selection: 'THE GRIT CATALOG', catalog: 'Explore the selection', search: 'Search products', placeholder: 'Name, feature or store…', all: 'All categories', filter: 'Category', preparing: 'Selection in progress', preparingText: 'We’re preparing the catalog. You’ll find confirmed products and links here, with clear information to help you choose at your own pace.', noResults: 'No matches found', noResultsText: 'Try another search or change the category.', reset: 'Clear filters', results: 'products', affiliate: 'Transparency comes first', notice: 'This site uses affiliate links. If you buy through them, Gritskin may earn a commission at no additional cost to you. Check the destination store for purchases, pricing and availability.', footer: 'Real care. Thoughtful choices.', external: 'You buy directly from the destination store.', hostLabel: 'YOUR HOST', welcome: 'I’m Hamburgueso. Make yourself at home.', hostIntro: 'We’re here to take care of ourselves without overcomplicating things. I’ll help you explore the catalog and share quick ideas for everyday life. Good humor included.', hostQuote: '“Your routine can be short. Your list of excuses can be, too.”', tipsTitle: 'A little care. Zero drama.', tips: [['Keep it simple', 'A routine you can keep beats ten steps you give up on Monday.'], ['Shop with a reason', 'Before opening another link, think about what you need. Your drawer of forgotten things will thank you.'], ['Read before choosing', 'Check features, instructions and store terms. The button isn’t going anywhere.']], back: 'Back to home', missing: 'This page is unavailable', missingText: 'Keep exploring the Gritskin categories.', productMissing: 'Product unavailable', productMissingText: 'This product is not part of the confirmed selection. Explore the categories to see the catalog’s status.', view: 'View product', offer: 'View offer', at: 'at', details: 'Features', destination: 'Destination store', noLink: 'Purchase link in preparation', noPhoto: 'Photo pending', hostPhoto: 'Hamburgueso’s portrait is coming soon.', about: 'Made for real days.', aboutText: 'Gritskin comes from life across construction, logistics and the office. Personal care belongs in long days, too: with simple information and choices of your own.' }
 };
 
 function Link({ href, children, ...props }) {
@@ -42,7 +42,7 @@ function Header({ lang, setLang, page, path, t }) {
   return <header ref={headerRef} className="header" onKeyDown={escape} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   }}>
-    <Link href="/" className="brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo-white.png" alt="Grit Skin" width="1431" height="1099" /></Link>
+    <Link href="/" className="brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo.png" alt="Grit Skin" width="586" height="450" /></Link>
     <button ref={menuButton} className="menu-button" aria-expanded={menu} aria-controls="main-nav" aria-label={menu ? t.close : t.menu} onClick={() => setMenu(open => !open)}>{menu ? '✕' : '☰'}</button>
     <nav id="main-nav" className={menu ? 'nav open' : 'nav'} aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'} onClick={event => {
       if (event.target.closest('a')) setMenu(false);
@@ -154,7 +154,7 @@ function Catalog({ lang, t, category, search, home = false }) {
   const selected = category?.id || params.get('category') || '';
   const needs = home ? [] : availableNeeds(publicProducts, selected);
   const need = params.get('need') || '';
-  const shown = home ? publicProducts : filterProducts(publicProducts, { query, category: selected, need }, lang);
+  const shown = home ? publicProducts.filter(product => product.category === 'skin-care') : filterProducts(publicProducts, { query, category: selected, need }, lang);
   const grid = useCardEntrance(shown.map(product => product.slug).join(','));
   function update(key, value) {
     const next = new URLSearchParams(location.search);
@@ -165,7 +165,7 @@ function Catalog({ lang, t, category, search, home = false }) {
   }
   function reset() { history.replaceState({}, '', import.meta.env.DEV ? withDevelopmentDate(location.pathname, location.search, true) : location.pathname); window.dispatchEvent(new PopStateEvent('popstate')); }
   return <section className={`catalog section${category ? "" : " shop-catalog"}${home ? " home-catalog" : ""}`} id="catalogo" aria-labelledby="catalog-title">
-    <div className="section-top"><div><h2 id="catalog-title">{category?.name || (lang === 'es' ? 'Productos' : 'Products')}</h2></div><span className="count" aria-live="polite">{shown.length} {t.results}</span></div>
+    <div className="section-top"><div><h2 id="catalog-title">{category?.name || (home ? (lang === 'es' ? 'Cuida esa cara' : 'Take care of that face') : (lang === 'es' ? 'Productos' : 'Products'))}</h2></div><span className="count" aria-live="polite">{shown.length} {t.results}</span></div>
     {category && <p className="category-description">{category.description[lang]}</p>}
     {needs.length > 0 && <div className="needs"><p className="filter-heading">{lang === 'es' ? 'Explora por necesidad' : 'Explore by need'}</p><div className="need-options"><button type="button" aria-pressed={!need} onClick={() => update('need', '')}>{lang === 'es' ? 'Todas' : 'All'}</button>{needs.map(item => <button type="button" key={item.id} aria-pressed={need === item.id} onClick={() => update('need', item.id)}>{item.label[lang]}</button>)}</div></div>}
     {!home && <form className="filters" role="search" onSubmit={e => e.preventDefault()}><label>{t.search}<div className="search-field"><span aria-hidden="true">⌕</span><input type="search" value={query} placeholder={t.placeholder} onChange={e => update('q', e.target.value)} /></div></label><label>{t.filter}<select value={selected} onChange={e => update('category', e.target.value)} disabled={Boolean(category)}><option value="">{t.all}</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label></form>}
@@ -230,26 +230,45 @@ function HostPose({ pose }) {
   return image ? <Photo src={image} className={`host-inline-image host-pose-${pose}`} alt="Hamburgueso" width="1122" height="1402" loading="lazy" decoding="async" /> : null;
 }
 function Welcome({ lang }) {
-  return <aside className="host-welcome"><HostPose pose="welcome" /><div className="welcome-copy"><span className="welcome-label">HAMBURGUESO</span><p>{lang === 'es' ? 'La cara de lunes no tiene que durar toda la semana' : 'Your Monday face doesn’t have to last all week'}</p><Link href="/hamburgueso" className="text-link">{lang === 'es' ? 'Un consejo y seguimos' : 'A quick tip before you go'} <span aria-hidden="true">→</span></Link></div></aside>;
+  return <aside className="host-welcome"><HostPose pose="welcome" /><div className="welcome-copy"><h2>{lang === 'es' ? 'Hamburgueso dice' : 'Hamburgueso says'}</h2><p>{lang === 'es' ? 'La cara de lunes no tiene que durar toda la semana.' : 'Your Monday face doesn’t have to last all week.'}</p><Link href="/hamburgueso" className="button primary">{lang === 'es' ? 'Un consejo y seguimos.' : 'A quick tip before you go.'} <span aria-hidden="true">→</span></Link></div></aside>;
 }
+const motorcycle = '/images/hamburgueso/hamburgueso-motocicleta.png';
+
 function HamburguesoRide({ lang }) {
-  const track = useRef(null);
+  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const belt = useRef(null);
+  const spanish = lang === 'es';
   useEffect(() => {
-    if (typeof IntersectionObserver !== 'function') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    if (typeof IntersectionObserver !== 'function') {
       setInView(true);
-      observer.disconnect();
-    }, { threshold: 0.5 });
-    observer.observe(track.current);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(belt.current);
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={track} className={inView && loaded ? 'hamburgueso-ride is-riding' : 'hamburgueso-ride'}>
-    <img src="/images/hamburgueso/hamburgueso-motocicleta.png" alt={lang === 'es' ? 'Hamburgueso en su motocicleta' : 'Hamburgueso on his motorcycle'} width="1312" height="1199" decoding="async" onLoad={() => setLoaded(true)} />
-  </div>;
+  return <section ref={belt} className="moto-belt" aria-label="Skincare, Grooming, Lifestyle">
+    <p aria-hidden="true">SKINCARE <span>/</span> GROOMING <span>/</span> LIFESTYLE</p>
+    <div className={paused || !inView ? 'moto-track is-paused' : 'moto-track'} id="moto-track">
+      <Link className="moto-rider" href="/hamburgueso" aria-label={spanish ? 'Conoce a Hamburgueso' : 'Meet Hamburgueso'}>
+        <svg viewBox="0 0 1312 1199" aria-hidden="true">
+          <defs>
+            <clipPath id="moto-rear"><circle cx="342" cy="1080" r="76" /></clipPath>
+            <clipPath id="moto-front"><circle cx="996" cy="1070" r="80" /></clipPath>
+          </defs>
+          <image href={motorcycle} width="1312" height="1199" />
+          <g clipPath="url(#moto-rear)"><image className="moto-wheel rear" href={motorcycle} width="1312" height="1199" /></g>
+          <g clipPath="url(#moto-front)"><image className="moto-wheel front" href={motorcycle} width="1312" height="1199" /></g>
+        </svg>
+        <span className="moto-smoke" aria-hidden="true" />
+      </Link>
+    </div>
+    <button type="button" aria-controls="moto-track" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+      <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span><span className="sr-only">{spanish ? 'Pausar motocicleta' : 'Pause motorcycle'}</span>
+    </button>
+  </section>;
 }
 const categoryHostNotes = {
   'skin-care': { es: 'Tu piel ya trabaja contigo todo el día. Dale un poco de atención; no hace falta convertir el baño en laboratorio.', en: 'Your skin works with you all day. Give it a little attention; your bathroom doesn’t need to become a laboratory.' },
@@ -273,29 +292,27 @@ function Host({ t }) {
   const spanish = t.home === 'Inicio';
   return <section className="host-section section host-full"><div className="host-portrait"><Photo src={host.image} alt={spanish ? 'Hamburgueso presentando' : 'Hamburgueso presenting'} width="1122" height="1402" decoding="async" /></div><div className="host-copy"><p className="kicker">{t.hostLabel}</p><h1>{spanish ? 'Hamburgueso pa’ los compas.' : 'Hamburgueso, for the amigos.'}</h1><p>{spanish ? 'Las piernas venían en tamaño de muestra. El buen cotorreo viene de familia.' : 'The legs came in sample size. The good banter runs in the family.'}</p><p>{spanish ? 'Pásale, que aquí vamos a hablar de cuidarnos, encontrar cosas que sí sirvan y comprar con tantito criterio. Que todos tenemos por ahí una compra que mejor ni presumimos.' : 'Come on in. Let’s talk about taking care of ourselves, finding things that actually help and shopping with a little good sense. We all have a purchase we’d rather not brag about.'}</p><Link href="/rutinas-y-guias" className="button primary">{spanish ? 'Órale, ¿por dónde empezamos? →' : 'Alright, where do we start? →'}</Link></div></section>;
 }
-function HomeHero({ lang, t }) {
-  return <section className="hero" aria-labelledby="hero-title">
-    <div className="hero-image">
-      <picture className="hero-picture">
-        <source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" />
-        <img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} />
-      </picture>
-      <img className="hero-retouch" src="/images/grit-hero-neck-retouch.png" width="140" height="98" alt="" aria-hidden="true" />
+function HomeHero({ lang }) {
+  const spanish = lang === 'es';
+  const photos = publicProducts.filter(product => product.category === 'skin-care');
+  return <section className="face-hero" aria-labelledby="hero-title">
+    <div className="face-hero-copy">
+      <h1 id="hero-title">{(spanish ? ['TU CARA', 'TAMBIÉN', 'CUENTA.'] : ['YOUR FACE', 'MATTERS', 'TOO.']).map(line => <span key={line}>{line}</span>)}</h1>
+      <p>{spanish ? 'Esenciales bien elegidos para hombres que prefieren calidad, no ruido.' : 'Well-chosen essentials for men who prefer quality over noise.'}</p>
+      <a href="#catalogo" className="button primary">{spanish ? 'Ver cuidado facial' : 'Shop facial care'} <span aria-hidden="true">↓</span></a>
     </div>
-    <div className="hero-copy">
-      <div className="hero-heading">
-        <p className="hero-subtitle">{t.eyebrow}</p>
-        <h1 id="hero-title">{t.title}</h1>
-        <p className="hero-subtitle" lang="en">SKINCARE · GROOMING · LIFESTYLE</p>
-      </div>
-      <div className="hero-details">
-        <p>{t.intro}</p>
-        <div className="hero-actions">
-          <a href="#catalogo" className="button primary">{t.explore} <span aria-hidden="true">↓</span></a>
-          <a href="/tienda" className="button hero-secondary">{lang === 'es' ? 'Ver catálogo' : 'View catalog'} <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
+    <div className="face-hero-products">{photos.map(product => {
+      const photo = product.photos[0];
+      return <Link key={product.slug} href={`/producto/${product.slug}`}><img src={photo.src} alt={product.name[lang]} width={photo.width} height={photo.height} /></Link>;
+    })}</div>
+  </section>;
+}
+
+function Community({ lang }) {
+  const spanish = lang === 'es';
+  return <section className="section grit-community" aria-labelledby="community-title">
+    <h2 id="community-title">{spanish ? 'Más que productos, es comunidad.' : 'More than products. It’s community.'}</h2>
+    <img src="/images/grit-hero-ten-men-workshop.webp" width="2100" height="749" loading="lazy" alt={spanish ? 'Los diez amigos de GritSkin reunidos en el taller' : 'Ten GritSkin friends together in the workshop'} />
   </section>;
 }
 
@@ -316,7 +333,22 @@ export default function App() {
   useEffect(() => { document.title = `${page.category?.name || (page.type === 'shop' ? t.shop : page.type === 'about' ? t.aboutPage : page.type === 'guides' ? t.guides : page.type === 'host' ? 'Hamburgueso' : product?.name[lang] || t.home)} | Gritskin`; }, [path, lang, product]);
   return <><a className="skip-link" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a><div className="announcement">{lang === 'es' ? 'Cuidado personal. Esenciales. Buenas decisiones.' : 'Personal care. Essentials. Thoughtful choices.'}</div><Header lang={lang} setLang={setLang} page={page} path={path} t={t} />
     <main id="contenido">
-      {page.type === 'home' && <><HomeHero lang={lang} t={t} /><AffiliateRibbon lang={lang} /><HamburguesoRide lang={lang} /><Catalog t={t} lang={lang} home /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><MotionRibbons lang={lang} /><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
+      {page.type === 'home' && <>
+        <HomeHero lang={lang} />
+        <HamburguesoRide lang={lang} />
+        <Catalog t={t} lang={lang} home />
+        <Welcome lang={lang} />
+        <Community lang={lang} />
+        <section className="section home-style" aria-labelledby="home-style-title">
+          <h2 id="home-style-title">{lang === 'es' ? 'Y el estilo también cuenta.' : 'And style matters too.'}</h2>
+          <div className="product-grid">{publicProducts.filter(product => product.category !== 'skin-care').map(product => <ProductCard key={product.slug} product={product} lang={lang} t={t} compact />)}</div>
+        </section>
+        <AffiliateRibbon lang={lang} />
+        <TravelOffers lang={lang} />
+        <EbookFeature lang={lang} shop />
+        <MotionRibbons lang={lang} />
+        <HomePartners lang={lang} search={search} />
+      </>}
       {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><Catalog t={t} lang={lang} search={search} /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
       {page.type === 'category' && <><div className={`page-intro section ${page.category.id === 'skin-care' ? 'category-intro-preview' : ''}`}><Link className="text-link" href="/">{t.home} /</Link><p className="kicker">GRIT SKIN · {page.category.number}</p><h1>{page.category.name}</h1><p>{page.category.description[lang]}</p><Photo className="category-page-cover" src={page.category.image} alt={page.category.imageAlt[lang]} width={page.category.imageWidth} height={page.category.imageHeight} loading="lazy" /><CategoryHost lang={lang} category={page.category} /></div>{publicProducts.some(product => product.category === page.category.id) && <Catalog t={t} lang={lang} category={page.category} search={search} />}{categoryGuides[page.category.id] && <CategoryGuide category={page.category} lang={lang} />}</>}
       {page.type === 'about' && <About lang={lang} t={t} />}
@@ -324,5 +356,5 @@ export default function App() {
       {page.type === 'guides' && <><section className="section page-intro"><p className="kicker">{lang === 'es' ? 'APRENDE CON HAMBURGUESO' : 'LEARN WITH HAMBURGUESO'}</p><h1>{t.guides}</h1><p>{lang === 'es' ? 'Ideas sencillas para cuidarte, comparar y elegir a tu ritmo.' : 'Simple ideas to care for yourself, compare and choose at your own pace.'}</p></section><RoutineGuide lang={lang} /><section className="section tips"><p className="kicker">HAMBURGUESO</p><h2>{t.tipsTitle}</h2><div className="tips-grid">{t.tips.map(([title, text], i) => <article key={title}><span className="category-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section><EbookFeature lang={lang} /><BeardCourseFeature lang={lang} /></>}
       {page.type === 'product' && product && <section className="section product-detail"><Link className="text-link" href={`/${product.category}`}>← {categories.find(c => c.id === product.category)?.name}</Link><ProductFeature product={product} lang={lang} t={t} detail /></section>}
       {(page.type === 'missing' || (page.type === 'product' && !product)) && <section className="section not-found"><p className="kicker">GRIT SKIN</p><h1>{page.type === 'product' ? t.productMissing : t.missing}</h1><p>{page.type === 'product' ? t.productMissingText : t.missingText}</p><Link href="/" className="button primary">{t.back} →</Link></section>}
-    </main><aside className="affiliate section"><span aria-hidden="true">↗</span><div><p className="kicker">{lang === 'es' ? 'HAMBURGUESO TE RECUERDA' : 'A REMINDER FROM HAMBURGUESO'}</p><h2>{t.affiliate}</h2><p>{t.notice}</p></div></aside>{!['home', 'shop'].includes(page.type) && <BrandPartners lang={lang} search={search} placement="footer" />}<footer className="footer section"><div><Link href="/" className="footer-brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo-white.png" alt="Grit Skin" width="1431" height="1099" loading="lazy" /></Link><p>{t.footer}</p></div><div className="footer-links"><Link href="/rutinas-y-guias">{t.guides}</Link><Link href="/sobre-gritskin" aria-current={page.type === 'about' ? 'page' : undefined}>{t.aboutPage}</Link><Link href="/hamburgueso">{t.host}</Link>{categories.map(c => <Link key={c.id} href={`/${c.id}`}>{c.name}</Link>)}</div><p className="copyright">© {new Date().getFullYear()} Gritskin</p></footer></>;
+    </main><aside className="affiliate section"><span aria-hidden="true">↗</span><div><p className="kicker">{lang === 'es' ? 'HAMBURGUESO TE RECUERDA' : 'A REMINDER FROM HAMBURGUESO'}</p><h2>{t.affiliate}</h2><p>{t.notice}</p></div></aside>{!['home', 'shop'].includes(page.type) && <BrandPartners lang={lang} search={search} placement="footer" />}<footer className="footer section"><div><Link href="/" className="footer-brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo.png" alt="Grit Skin" width="586" height="450" loading="lazy" /></Link><p>{t.footer}</p></div><div className="footer-links"><Link href="/rutinas-y-guias">{t.guides}</Link><Link href="/sobre-gritskin" aria-current={page.type === 'about' ? 'page' : undefined}>{t.aboutPage}</Link><Link href="/hamburgueso">{t.host}</Link>{categories.map(c => <Link key={c.id} href={`/${c.id}`}>{c.name}</Link>)}</div><p className="copyright">© {new Date().getFullYear()} Gritskin</p></footer></>;
 }

@@ -62,65 +62,6 @@ img { display: block; max-width: 100%; }
 .outline { border-color: var(--ink); background: transparent; color: var(--ink); }
 .outline:hover { background: var(--stone); }
 .text-link { color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 6px; line-height: 1.8; }
-/* Mantiene el encuadre completo de la fotografía aprobada. */
-.hero { background: var(--graphite); color: var(--ivory); }
-.hero-image { position: relative; }
-.hero-picture { display: block; }
-.hero-photo { width: 100%; height: auto; aspect-ratio: 2100 / 749; object-fit: contain; }
-/* Patch position on the original 2100 × 749 panorama. */
-.hero-retouch {
-  position: absolute;
-  left: calc(893 / 2100 * 100%);
-  top: calc(348 / 749 * 100%);
-  width: calc(140 / 2100 * 100%);
-  height: auto;
-  pointer-events: none;
-}
-.hero-copy {
-  display: grid;
-  gap: 24px;
-  padding: clamp(30px, 4vw, 54px) var(--gutter);
-}
-.hero-heading h1 {
-  margin: 0 0 10px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(33px, 5.7vw, 84px);
-  font-weight: 400;
-  letter-spacing: -.025em;
-  line-height: 1.04;
-  text-wrap: initial;
-}
-.hero-subtitle {
-  margin: 0;
-  color: var(--champagne);
-  font-size: clamp(10px, 1.2vw, 13px);
-  font-weight: 700;
-  letter-spacing: .15em;
-  line-height: 1.5;
-}
-.hero-details p {
-  max-width: 30ch;
-  margin: 0 0 18px;
-  color: var(--detail-cream);
-  font-size: clamp(16px, 1.6vw, 20px);
-  line-height: 1.45;
-}
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero-secondary { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
-.hero-secondary:hover { background: var(--champagne-button); border-color: var(--champagne-button); }
-.hero-details .button { min-height: 46px; padding: 12px 18px; gap: 18px; }
-.hero-details .button:focus-visible { outline-color: var(--ivory); }
-@media (min-width: 760px) {
-  .hero-copy {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-  }
-  .hero-details {
-    border-inline-start: 1px solid var(--champagne);
-    padding-inline-start: clamp(22px, 3vw, 40px);
-  }
-}
 .host-welcome { display: flex; align-items: center; gap: 30px; padding: 28px var(--gutter); background: var(--stone); }
 .welcome-label { color: var(--ink); font-size: 10px; font-weight: 600; letter-spacing: .15em; }
 .host-welcome p { flex: 1; margin: 0; font-size: 14px; }
@@ -540,20 +481,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 .product-photo-error { padding: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); background: var(--stone); }
 .product-specification-note { font-size: 14px; line-height: 1.6; }
 
-/* Movimiento puntual: el contenido no espera oculto a JavaScript. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: hero-title-arrive 650ms ease-out; }
-  /* No supera el encuadre actual ni añade recorte. */
-  .hero-image { animation: hero-photo-arrive 1200ms ease-out; transform-origin: center; }
-}
-@keyframes hero-title-arrive {
-  from { opacity: .78; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes hero-photo-arrive {
-  from { transform: scale(.995); }
-  to { transform: scale(1); }
-}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .product-card-photo img { transition: transform 300ms ease-out; transform-origin: center; }
   .product-card-photo:hover img { transform: scale(1.015); }
@@ -630,27 +557,122 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
   .affiliate-ribbon-track ul { flex-wrap: wrap; gap: 12px 24px; padding: 0; }
   .affiliate-ribbon-track [aria-hidden], .affiliate-ribbon button { display: none; }
 }
-.travel-offers ul { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; list-style: none; }
-.travel-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.travel-heading h2 { margin: 0; }
-.travel-heading img { width: 100px; height: 62px; object-fit: contain; }
-.hamburgueso-ride {
-  display: grid;
-  align-items: end;
-  overflow: hidden;
-  container-type: inline-size;
-  padding-inline: var(--gutter);
-  background: var(--detail-cream);
-  border-bottom: 1px solid var(--champagne-button);
-}
-.hamburgueso-ride img { justify-self: end; width: clamp(112px, 21vw, 200px); height: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  .hamburgueso-ride.is-riding img { animation: hamburgueso-ride 3.6s ease-out; }
-}
-@keyframes hamburgueso-ride {
-  0% { transform: translateX(calc(100% - 100cqw)); }
-  82% { transform: translateX(-8px) rotate(-2deg); }
-  100% { transform: translateX(0); }
-}
 .text-product-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "presenter"; }
 .text-product-feature .dermforce-copy { max-width: 720px; }
+
+/* Portada */
+:root {
+  --grit-pink: #f39ab7;
+  --grit-pale: #fce7ec;
+  --display: Impact, 'Arial Narrow', 'Helvetica Neue Condensed Black', sans-serif;
+}
+html { scroll-padding-top: 82px; }
+.announcement { padding-block: 6px; background: var(--detail-cream); }
+.header { min-height: 66px; padding-block: 4px; }
+.brand { width: 72px; }
+.brand img { width: 100%; aspect-ratio: 586 / 450; }
+.face-hero h1, .home-catalog h2, .home-style h2, .host-welcome h2, .grit-community h2, .travel-offers h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -.018em;
+  text-transform: uppercase;
+}
+.face-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  overflow: hidden;
+  padding: clamp(34px, 7vw, 98px) var(--gutter);
+  background: radial-gradient(ellipse at 76% 45%, #ffd9e6, transparent 54%), var(--grit-pink);
+}
+.face-hero h1 { font-size: clamp(50px, 7vw, 122px); line-height: .89; margin: 0 0 22px; text-wrap: initial; }
+.face-hero h1 span { display: block; }
+.face-hero-copy p { max-width: 38ch; margin-bottom: 22px; line-height: 1.5; }
+.face-hero .button, .home-catalog .button, .travel-card .button, .host-welcome .button { border-radius: 6px; border-color: transparent; }
+.face-hero .primary:hover, .home-catalog .primary:hover, .travel-card .primary:hover { background: var(--ivory); color: var(--ink); }
+.face-hero-products { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; padding-block: 10px 22px; }
+.face-hero-products a { grid-row: 1; display: block; position: relative; }
+.face-hero-products a:nth-child(1) { grid-column: 1 / 7; transform: translateY(-18%) rotate(-7deg); }
+.face-hero-products a:nth-child(2) { grid-column: 8 / 13; transform: translateY(-12%) rotate(8deg); }
+.face-hero-products a:nth-child(3) { grid-column: 4 / 11; z-index: 1; }
+.face-hero-products img { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 18px 30px #49182d32; }
+.home-catalog, .home-style, .grit-community, .travel-offers { padding-block: clamp(42px, 7vw, 92px); }
+.home-catalog { background: var(--grit-pale); }
+.home-catalog .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-catalog .product-card { background: #fff6f8; }
+.home-catalog .product-card-photo { background: #f6cfdb; aspect-ratio: 1 / 1; }
+.home-catalog .product-card-photo img { max-height: 100%; }
+.home-style { background: var(--ivory); }
+.home-style .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.grit-community { background: var(--detail-cream); }
+.grit-community img { width: 100%; height: auto; border-radius: 12px; }
+.host-welcome { background: var(--ink); color: var(--ivory); border-color: var(--grit-pink); }
+.host-welcome h2 { color: var(--grit-pink); }
+.host-welcome .welcome-copy p { text-transform: uppercase; font-family: var(--display); line-height: 1.14; }
+.host-welcome .primary { background: var(--grit-pink); color: var(--ink); }
+.host-welcome .primary:hover { background: var(--ivory); }
+.host-welcome a:focus-visible { outline-color: var(--ivory); }
+
+.moto-belt { position: relative; background: var(--ink); color: var(--grit-pink); overflow: hidden; min-height: clamp(108px, 17vw, 204px); display: grid; place-items: center; container-type: inline-size; }
+.moto-belt > p { margin: 0; padding-inline: 10px; font-family: var(--display); font-size: clamp(16px, 5.9vw, 86px); font-weight: 900; line-height: 1; white-space: nowrap; }
+.moto-belt > p span { color: var(--ivory); }
+.moto-track { position: absolute; inset: 0; pointer-events: none; }
+.moto-rider { position: absolute; bottom: 3px; left: 0; display: block; width: clamp(112px, 21vw, 212px); pointer-events: auto; }
+.moto-rider svg { display: block; width: 100%; overflow: visible; }
+.moto-rider:focus-visible { outline-color: var(--ivory); }
+.moto-belt button { position: absolute; right: 8px; top: 6px; z-index: 2; width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; color: var(--grit-pink); background: var(--ink); }
+.moto-wheel.rear { transform-origin: 342px 1080px; }
+.moto-wheel.front { transform-origin: 996px 1070px; }
+.moto-smoke { position: absolute; bottom: 11%; left: 8%; width: 11%; aspect-ratio: 1; opacity: 0; border-radius: 50%; background: #fff5f5; box-shadow: -8px 3px #ffffff80; pointer-events: none; }
+.affiliate-ribbon-track ul { gap: 20px; }
+.affiliate-ribbon button { width: 38px; min-height: 38px; border-radius: 50%; }
+.travel-offers { background: var(--grit-pale); }
+.travel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.travel-card { display: grid; align-content: center; padding: clamp(18px, 3vw, 36px); border-radius: 16px; background: var(--ivory); }
+.travel-card h3 { margin-bottom: 8px; font-weight: 800; }
+.travel-card p { line-height: 1.55; }
+.travel-feature { grid-column: 1 / -1; grid-template-columns: minmax(0, 180px) 1fr; align-items: center; gap: clamp(16px, 5vw, 46px); background: var(--detail-cream); }
+.travel-feature img { height: auto; width: 100%; border-radius: 10px; }
+.travel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.travel-actions .button { gap: 10px; padding: 9px 14px; min-height: 44px; }
+.travel-card .button:hover { background: var(--grit-pale); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .face-hero-copy, .face-hero-products { animation: grit-appear 700ms ease-out both; }
+  .face-hero-products { animation-delay: 120ms; }
+  .moto-rider { animation: ride-across 25s linear infinite; }
+  .moto-rider svg { animation: moto-idle 220ms ease-in-out infinite alternate; }
+  .moto-wheel { animation: wheel-turn 480ms linear infinite; }
+  .moto-smoke { animation: moto-smoke 880ms ease-out infinite; }
+  .moto-track.is-paused .moto-rider, .moto-track.is-paused .moto-rider *,
+  .moto-track:focus-within .moto-rider, .moto-track:focus-within .moto-rider * { animation-play-state: paused; }
+  .moto-rider:focus-visible { animation: none; left: var(--gutter); }
+  @supports (animation-timeline: view()) {
+    .host-welcome .host-inline-image { animation: host-greet linear both; animation-timeline: view(); animation-range: entry 12% cover 35%; }
+    .grit-community img { animation: grit-appear linear both; animation-timeline: view(); animation-range: entry 5% cover 28%; }
+  }
+}
+@keyframes grit-appear { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ride-across { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100cqw); } }
+@keyframes wheel-turn { to { transform: rotate(360deg); } }
+@keyframes moto-idle { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes moto-smoke { 0% { opacity: .65; transform: scale(.35); } 100% { opacity: 0; transform: translate(-115%, -95%) scale(1.25); } }
+@keyframes host-greet { 0% { transform: rotate(-3deg); } 55% { transform: rotate(2deg); } 100% { transform: none; } }
+
+@media (max-width: 760px) {
+  .face-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .face-hero h1 { font-size: clamp(54px, 12vw, 90px); }
+  .face-hero-products { max-width: 560px; margin-inline: auto; }
+  .home-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .home-catalog .product-grid, .travel-grid { grid-template-columns: 1fr; }
+  .travel-feature { grid-template-columns: 80px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moto-rider { left: auto; right: var(--gutter); }
+  .moto-belt button { display: none; }
+  .moto-belt { padding-right: clamp(110px, 21vw, 212px); }
+  .moto-belt > p { white-space: normal; }
+}

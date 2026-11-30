@@ -25,9 +25,9 @@ test('field outlines contrast against white', () => {
   assert.ok(contrast('#837769', color('ivory')) >= 3);
 });
 
-test('hero subtitle and description meet WCAG AA on graphite', () => {
-  assert.match(css, /--champagne:\s*var\(--mustard\)/);
-  for (const foreground of ['mustard', 'detail-cream']) {
-    assert.ok(contrast(color(foreground), color('graphite')) >= 4.5);
+test('hero eyebrow, description and call to action have sufficient contrast', () => {
+  for (const foreground of ['#efdbad', color('detail-cream')]) {
+    assert.ok(contrast(foreground, '#373735') >= 4.5);
   }
+  assert.ok(contrast(color('graphite'), color('detail-cream')) >= 4.5);
 });

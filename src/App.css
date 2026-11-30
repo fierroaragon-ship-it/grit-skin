@@ -61,12 +61,36 @@ img { display: block; max-width: 100%; }
 .outline { border-color: var(--ink); background: transparent; color: var(--ink); }
 .outline:hover { background: var(--stone); }
 .text-link { color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 6px; line-height: 1.8; }
-/* Mantiene el encuadre completo de la fotografía aprobada. */
-.hero { background: var(--graphite); color: var(--ivory); }
-.hero-image { position: relative; }
+/* Keep the retouch on the same image plane at every viewport width. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(350px, 96vw, 460px);
+  overflow: hidden;
+  background: var(--graphite);
+  color: var(--ivory);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #0d0d0bf2, #0d0d0ba8 37%, #0d0d0b20 74%, transparent);
+  pointer-events: none;
+}
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 50%;
+  width: max(104%, 280.374cqh);
+  transform: translateX(-43.57%);
+}
+.hero-media { position: absolute; inset: 0; z-index: -2; container-type: size; }
 .hero-picture { display: block; }
-.hero-photo { width: 100%; height: auto; aspect-ratio: 2100 / 749; object-fit: contain; }
-/* Patch position on the original 2100 × 749 panorama. */
+.hero-photo { width: 100%; height: auto; aspect-ratio: 2100 / 749; }
 .hero-retouch {
   position: absolute;
   left: calc(893 / 2100 * 100%);
@@ -75,46 +99,48 @@ img { display: block; max-width: 100%; }
   height: auto;
   pointer-events: none;
 }
-.hero-copy {
-  display: grid;
-  gap: 24px;
-  padding: clamp(30px, 4vw, 54px) var(--gutter);
-}
-.hero-heading h1 {
+.hero-copy { padding: clamp(24px, 4vw, 60px) var(--gutter); }
+.hero-eyebrow {
   margin: 0 0 10px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(33px, 5.7vw, 84px);
-  font-weight: 400;
-  letter-spacing: -.025em;
-  line-height: 1.04;
-  text-wrap: initial;
-}
-.hero-subtitle {
-  margin: 0;
-  color: var(--champagne);
-  font-size: clamp(10px, 1.2vw, 13px);
+  color: #efdbad;
+  font-size: clamp(10px, 1.1vw, 12px);
   font-weight: 700;
-  letter-spacing: .15em;
+  letter-spacing: .14em;
   line-height: 1.5;
 }
-.hero-details p {
-  max-width: 30ch;
+.hero h1 {
+  max-width: 26ch;
+  margin: 0 0 8px;
+  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 400;
+  line-height: 1.07;
+  text-wrap: pretty;
+}
+.hero-description {
+  max-width: 50ch;
   margin: 0 0 18px;
   color: var(--detail-cream);
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.45;
 }
-.hero-details .button { min-height: 46px; padding: 12px 18px; gap: 18px; }
-.hero-details .button:focus-visible { outline-color: var(--ivory); }
+.hero-cta {
+  min-height: 48px;
+  gap: 22px;
+  padding: 12px 20px;
+  border-color: var(--detail-cream);
+  background: var(--detail-cream);
+  color: var(--graphite);
+  font-weight: 600;
+}
+.hero-cta:hover { background: var(--ivory); }
+.hero-cta:focus-visible { outline-color: var(--ivory); }
 @media (min-width: 760px) {
-  .hero-copy {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-  }
-  .hero-details {
-    border-inline-start: 1px solid var(--champagne);
-    padding-inline-start: clamp(22px, 3vw, 40px);
+  .hero { min-height: clamp(385px, 38vw, 650px); }
+  .hero-image { transform: translateX(-50%); }
+  .hero::after {
+    background:
+      linear-gradient(0deg, #0d0d0be8, #0d0d0b73 36%, transparent 74%),
+      linear-gradient(69deg, #0d0d0ba8, transparent 62%);
   }
 }
 .host-welcome { display: flex; align-items: center; gap: 30px; padding: 28px var(--gutter); background: var(--stone); }
@@ -352,11 +378,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 .host-welcome .welcome-copy p { margin: 18px 0 22px; font-family: Georgia, serif; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.35; }
 .routine-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 40px; }
 .routine-copy { grid-column: 1; grid-row: 1; min-width: 0; }
-.shop-intro { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 680px); align-items: center; justify-content: center; gap: 44px; padding-block: 32px 20px; }
-.shop-intro .host-inline-image { width: auto; height: 440px; justify-self: center; }
-.shop-intro h1 { margin: 8px 0 16px; }
-.shop-intro .kicker { margin-bottom: 12px; }
-.shop-intro > div > p:not(.kicker) { max-width: 560px; margin-bottom: 16px; }
 .routine-guide .host-inline-image { float: none; grid-column: 2; grid-row: 1; width: auto; height: 430px; max-width: 100%; margin: 0; justify-self: center; }
 .routine-steps { clear: both; }
 .host-full { grid-template-columns: minmax(0, 600px) minmax(0, 480px); justify-content: center; gap: 36px; }
@@ -366,8 +387,8 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 /* These notes currently have no configured pose; retain their text layout. */
 .host-note .host-inline-image, .product-host-tip .host-inline-image { float: none; width: auto; height: 410px; margin: 0 auto 24px; }
 @media (max-width: 800px) {
-  .host-welcome, .shop-intro, .routine-heading, .host-full { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .host-welcome .host-inline-image, .shop-intro .host-inline-image, .routine-guide .host-inline-image, .host-note .host-inline-image, .product-host-tip .host-inline-image { width: auto; height: 310px; max-width: 100%; float: none; margin: 0 auto; grid-column: 1; grid-row: 1; }
+  .host-welcome, .routine-heading, .host-full { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .host-welcome .host-inline-image, .routine-guide .host-inline-image, .host-note .host-inline-image, .product-host-tip .host-inline-image { width: auto; height: 310px; max-width: 100%; float: none; margin: 0 auto; grid-column: 1; grid-row: 1; }
   .host-welcome .welcome-copy, .routine-copy { grid-column: 1; grid-row: 2; }
   .host-welcome .welcome-copy p { font-size: 24px; }
   .host-full .host-copy { grid-column: 1; grid-row: 2; }
@@ -377,7 +398,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 }
 
 @media (max-width: 600px) {
-  .shop-intro h1 { font-size: 42px; }
   .routine-copy h2 { font-size: 32px; }
 }
 
@@ -402,7 +422,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
   .temu-code-panel { padding: 22px; }
 }
 @media (max-width: 380px) {
-  .shop-intro h1 { font-size: 36px; }
   .temu-card { padding: 20px; }
 }
 
@@ -536,20 +555,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 .product-photo-error { padding: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); background: var(--stone); }
 .product-specification-note { font-size: 14px; line-height: 1.6; }
 
-/* Movimiento puntual: el contenido no espera oculto a JavaScript. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 { animation: hero-title-arrive 650ms ease-out; }
-  /* No supera el encuadre actual ni añade recorte. */
-  .hero-image { animation: hero-photo-arrive 1200ms ease-out; transform-origin: center; }
-}
-@keyframes hero-title-arrive {
-  from { opacity: .78; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes hero-photo-arrive {
-  from { transform: scale(.995); }
-  to { transform: scale(1); }
-}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .product-card-photo img { transition: transform 300ms ease-out; transform-origin: center; }
   .product-card-photo:hover img { transform: scale(1.015); }
@@ -559,9 +564,6 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 }
 
 /* Tienda */
-.shop-intro { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(16px, 4vw, 60px); background: var(--detail-cream); padding-block: clamp(24px, 4vw, 52px); }
-.shop-intro > div { grid-column: 1; grid-row: 1; }
-.shop-intro .host-inline-image { grid-column: 2; grid-row: 1; height: clamp(100px, 16vw, 210px); }
 .shop-catalog { padding-block: clamp(36px, 6vw, 76px); }
 .shop-catalog .filters { margin-block: 22px 0; }
 

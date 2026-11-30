@@ -684,7 +684,7 @@ html { scroll-padding-top: 82px; }
 @media (prefers-reduced-motion: no-preference) {
   .face-hero-copy, .face-hero-products { animation: grit-appear 700ms ease-out both; }
   .face-hero-products { animation-delay: 120ms; }
-  .moto-rider { animation: ride-across 25s linear infinite; }
+  .moto-rider { animation: ride-across 10s linear infinite; }
   .moto-rider svg { animation: moto-idle 220ms ease-in-out infinite alternate; }
   .moto-wheel { animation: wheel-turn 480ms linear infinite; }
   .moto-smoke { animation: moto-smoke 880ms ease-out infinite; }
@@ -696,7 +696,7 @@ html { scroll-padding-top: 82px; }
   }
 }
 @keyframes grit-appear { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes ride-across { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100cqw); } }
+@keyframes ride-across { from { transform: translateX(-100%); } to { transform: translateX(100cqw); } }
 @keyframes wheel-turn { to { transform: rotate(360deg); } }
 @keyframes moto-idle { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 @keyframes moto-smoke { 0% { opacity: .65; transform: scale(.35); } 100% { opacity: 0; transform: translate(-115%, -95%) scale(1.25); } }

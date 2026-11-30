@@ -256,10 +256,13 @@ function Host({ t }) {
 }
 function HomeHero({ lang, t }) {
   return <section className="hero" aria-labelledby="hero-title">
-    <picture className="hero-picture">
-      <source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" />
-      <img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} />
-    </picture>
+    <div className="hero-image">
+      <picture className="hero-picture">
+        <source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" />
+        <img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} />
+      </picture>
+      <img className="hero-retouch" src="/images/grit-hero-neck-retouch.png" width="140" height="98" alt="" aria-hidden="true" />
+    </div>
     <div className="hero-copy">
       <div className="hero-heading">
         <h1 id="hero-title">GRIT SKIN MEN</h1>

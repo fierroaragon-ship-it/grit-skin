@@ -63,8 +63,18 @@ img { display: block; max-width: 100%; }
 .text-link { color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 6px; line-height: 1.8; }
 /* Mantiene el encuadre completo de la fotografía aprobada. */
 .hero { background: var(--graphite); color: var(--ivory); }
+.hero-image { position: relative; }
 .hero-picture { display: block; }
 .hero-photo { width: 100%; height: auto; aspect-ratio: 2100 / 749; object-fit: contain; }
+/* Patch position on the original 2100 × 749 panorama. */
+.hero-retouch {
+  position: absolute;
+  left: calc(893 / 2100 * 100%);
+  top: calc(348 / 749 * 100%);
+  width: calc(140 / 2100 * 100%);
+  height: auto;
+  pointer-events: none;
+}
 .hero-copy {
   display: grid;
   gap: 24px;
@@ -73,9 +83,9 @@ img { display: block; max-width: 100%; }
 .hero-heading h1 {
   margin: 0 0 10px;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(33px, 6vw, 86px);
+  font-size: clamp(33px, 5.7vw, 84px);
   font-weight: 400;
-  letter-spacing: -.035em;
+  letter-spacing: -.025em;
   line-height: 1.04;
   text-wrap: initial;
 }
@@ -100,7 +110,11 @@ img { display: block; max-width: 100%; }
   .hero-copy {
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(24px, 5vw, 72px);
+    gap: clamp(24px, 4vw, 56px);
+  }
+  .hero-details {
+    border-inline-start: 1px solid var(--champagne);
+    padding-inline-start: clamp(22px, 3vw, 40px);
   }
 }
 .host-welcome { display: flex; align-items: center; gap: 30px; padding: 28px var(--gutter); background: var(--stone); }
@@ -526,7 +540,7 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 { animation: hero-title-arrive 650ms ease-out; }
   /* No supera el encuadre actual ni añade recorte. */
-  .hero-photo { animation: hero-photo-arrive 1200ms ease-out; transform-origin: center; }
+  .hero-image { animation: hero-photo-arrive 1200ms ease-out; transform-origin: center; }
 }
 @keyframes hero-title-arrive {
   from { opacity: .78; transform: translateY(5px); }

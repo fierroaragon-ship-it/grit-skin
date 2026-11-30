@@ -91,6 +91,7 @@ test('pages render in both languages with real images, working destinations and 
           assert.ok(heroImage.includes('loading="eager"'), 'hero must not be lazy-loaded');
           assert.ok(heroImage.includes('width="2100"') && heroImage.includes('height="749"'), 'space reserved before image download');
           assert.ok(html.includes('srcSet="/images/grit-hero-ten-men-workshop.webp"'));
+          assert.match(html, /<img class="hero-retouch" src="\/images\/grit-hero-neck-retouch\.png" width="140" height="98" alt="" aria-hidden="true"/);
           assert.ok(existsSync('public/images/grit-hero-workers.png'), 'previous photograph retained');
           assert.ok(!heroImage.includes('hidden') && !heroImage.includes('opacity:0'), 'hero rendered immediately');
         }

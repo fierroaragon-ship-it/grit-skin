@@ -16,9 +16,9 @@ test('compact listings, distinct category guides and internal destinations in bo
         return renderToStaticMarkup(React.createElement(App));
       };
       const pages = new Map(['/', '/tienda', ...categories.map(c => `/${c.id}`), ...products.map(p => `/producto/${p.slug}`), '/rutinas-y-guias', '/hamburgueso', '/sobre-gritskin'].map(path => [path, render(path)]));
-      for (const path of ['/tienda', ...categories.map(category => `/${category.id}`)]) {
+      for (const path of ['/', '/tienda', ...categories.map(category => `/${category.id}`)]) {
         const html = pages.get(path);
-        const expected = products.filter(product => path === "/tienda" || path === `/${product.category}`);
+        const expected = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(path));
         assert.equal((html.match(/class="product-card"/g) || []).length, expected.length, path);
         assert.ok(!html.includes('class="dermforce-feature"'), 'full descriptions stay on detail pages');
         assert.ok(!html.includes('class="product-editorial"'));
@@ -28,12 +28,13 @@ test('compact listings, distinct category guides and internal destinations in bo
         }
       }
       assert.ok(!pages.get('/').includes('role="search"'));
-      assert.ok(!pages.get('/').includes('class="product-card"'));
-      assert.ok(!pages.get('/').includes('id="catalogo"'));
-      assert.ok(!pages.get('/').includes(lang === 'es' ? 'EL CATÁLOGO GRIT' : 'THE GRIT CATALOG'));
-      assert.ok(pages.get('/').indexOf('id="categorias"') < pages.get('/').indexOf('id="marcas-inicio"'));
-      assert.ok(pages.get('/').includes('href="/tienda" class="button hero-secondary"'));
-      for (const product of products) assert.ok(!pages.get('/').includes(`id="${product.slug}"`));
+      const home = pages.get('/');
+      assert.equal((home.match(/class="product-grid"/g) || []).length, 1);
+      assert.ok(home.includes('href="#catalogo" class="button primary"'));
+      assert.ok(home.includes(lang === 'es' ? 'Explorar productos' : 'Explore products'));
+      assert.ok(home.includes('href="/tienda" class="button hero-secondary"'));
+      assert.ok(home.indexOf('id="cuidado-360"') > home.lastIndexOf('class="product-card"'));
+      assert.ok(home.indexOf('id="marcas-inicio"') > home.indexOf('id="cuidado-360"'));
       const shop = pages.get('/tienda');
       assert.equal((shop.match(/class="product-grid"/g) || []).length, 1);
       assert.ok(!shop.includes('class="category-navigation"'));

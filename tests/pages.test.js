@@ -18,18 +18,18 @@ test('pages render in both languages with real images, working destinations and 
         assert.ok(html.includes('Grit Skin'));
         const expectedPose = { '/': 'saludando', '/tienda': 'senalando-derecha', '/rutinas-y-guias': 'explicando', '/hamburgueso': 'presentando' }[pathname];
         const hostImages = [...html.matchAll(/<img[^>]+src="(\/images\/hamburgueso\/[^"]+)"/g)];
-        const pageProducts = products.filter(product => pathname === '/tienda' || pathname === `/${product.category}`);
+        const pageProducts = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(pathname));
         const hasProduct = pageProducts.length > 0;
         assert.equal(hostImages.length, (expectedPose ? 1 : 0), 'existing host plus product presenter');
         if (expectedPose) assert.equal(hostImages[0][1], `/images/hamburgueso/hamburgueso-${expectedPose}.png`);
 
         const nav = html.match(/<nav[^>]*id="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-        assert.ok(nav.includes('aria-controls="shop-links"'));
-        assert.ok(nav.includes('id="shop-links" class="shop-links" hidden=""'));
+        assert.ok(nav.includes(`href="/tienda"`));
         assert.ok(nav.includes(lang === 'es' ? 'Tienda' : 'Shop'));
         assert.ok(nav.includes('href="/rutinas-y-guias"'));
         assert.ok(!nav.includes('href="/sobre-gritskin"'));
-        for (const category of ['skin-care', 'grooming', 'mens-essentials', 'smart-finds']) assert.ok(nav.includes(`href="/${category}"`));
+        assert.ok(!nav.includes('shop-links'));
+        for (const category of ['skin-care', 'grooming', 'mens-essentials', 'smart-finds']) assert.ok(!nav.includes(`href="/${category}"`));
         if (pathname === '/rutinas-y-guias') {
           assert.ok(html.includes(lang === 'es' ? 'Rutinas y guías' : 'Routines &amp; guides'));
           assert.ok(html.includes('Cuidado 360° para hombres.'));
@@ -48,7 +48,7 @@ test('pages render in both languages with real images, working destinations and 
           assert.ok(!html.includes('Manuales en preparación') && !html.includes('Manuals in preparation'));
         }
         if (pathname === '/') {
-          assert.equal((html.match(/class="category-card category-visual-card"/g) || []).length, 4);
+          assert.ok(!html.includes("category-visual-card"));
           assert.equal((html.match(/class="ribbon-band ribbon-band-/g) || []).length, 2);
           assert.equal((html.match(/class="ribbon-group"/g) || []).length, 4);
           assert.ok(html.includes('aria-controls="grit-ribbons" aria-pressed="false"'));
@@ -56,7 +56,7 @@ test('pages render in both languages with real images, working destinations and 
           assert.ok(html.includes(lang === 'es' ? 'Pausar cintas' : 'Pause ribbons'));
           assert.ok(!html.includes('opacity:0'), 'content visible without animation');
           assert.ok(!html.includes(lang === 'es' ? 'Fotografía de categoría pendiente' : 'Category photograph pending'));
-          for (const name of ['skin-care', 'grooming', 'mens-essentials', 'smart-finds']) assert.ok(html.includes(`/images/categories/${name}.png`));
+          for (const name of ['skin-care', 'grooming', 'mens-essentials', 'smart-finds']) assert.ok(!html.includes(`/images/categories/${name}.png`));
         }
         assert.ok(html.includes('href="/sobre-gritskin"'), 'about page linked in footer');
         if (pathname === '/sobre-gritskin') {
@@ -72,11 +72,11 @@ test('pages render in both languages with real images, working destinations and 
         if (hasProduct) for (const product of pageProducts) {
           const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
           assert.equal(html.split(`id="${product.slug}"`).length - 1, 1);
-          for (const value of [product.name[lang], product.hook[lang]]) assert.ok(html.includes(escape(value)), value);
+          for (const value of pathname === '/' ? [product.name[lang]] : [product.name[lang], product.hook[lang]]) assert.ok(html.includes(escape(value)), value);
           assert.ok(html.includes(`href="${escape(product.url)}" target="_blank" rel="sponsored noopener noreferrer"`));
         }
 
-        assert.equal(html.includes(lang === 'es' ? 'Explora por necesidad' : 'Explore by need'), hasProduct, 'need shortcuts belong to searchable catalogs');
+        assert.equal(html.includes(lang === 'es' ? 'Explora por necesidad' : 'Explore by need'), hasProduct && pathname !== '/', 'need shortcuts belong to searchable catalogs');
         assert.ok(!/atomy|papu/i.test(html));
         assert.ok(html.includes('saltar al contenido') || html.includes('Saltar al contenido') || html.includes('Skip to content'));
         for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)) if (!src.startsWith('https://')) assert.ok(existsSync(`public${src}`), src);

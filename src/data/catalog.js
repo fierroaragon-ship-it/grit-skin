@@ -232,8 +232,29 @@ export const products = mergeAwinCatalog([
   ...accessoryProducts,
   ...commercialProducts
 ]);
-// Only listings with a verified photo stored in the project can be published.
-export const publicProducts = products.filter(product => product.photos[0]?.src.startsWith('/images/'));
+// Rotate the storefront by slug while retaining the full catalog and image library.
+const commercialRotation = [
+  'adidas-samba-og-b75806',
+  'adidas-originals-pocket-polo',
+  'adidas-terrex-climawarm-fleece',
+  'adidas-4athlts-camper-backpack',
+  'adidas-y-3-waist-bag',
+  'smartbuyglasses-ray-ban-aviator-rb3025',
+  'smartbuyglasses-ray-ban-wayfarer-rb2140',
+  'smartbuyglasses-oakley-holbrook-oo9102',
+  'smartbuyglasses-tom-ford-snowdon-ft0237',
+  'smartbuyglasses-prada-pr-c09s',
+];
+
+const readyProducts = products.filter(product =>
+  product.photos[0]?.src.startsWith('/images/') && externalUrl(product.url)
+);
+const readyBySlug = new Map(readyProducts.map(product => [product.slug, product]));
+
+export const publicProducts = [
+  ...readyProducts.filter(product => product.category === 'skin-care'),
+  ...commercialRotation.map(slug => readyBySlug.get(slug)).filter(Boolean),
+];
 
 export const host = {
   name: 'Hamburgueso',

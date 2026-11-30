@@ -47,7 +47,7 @@ test('need shortcuts require supporting products and are scoped by category', ()
 });
 
 test('expanded catalog has distinct products and preserves official destinations', () => {
-  const imported = publicProducts.filter(product => product.feedPrice);
+  const imported = products.filter(product => product.feedPrice);
   assert.equal(imported.length, 50);
   assert.equal(imported.filter(product => product.type === 'eyewear').length, 8);
   assert.equal(new Set(imported.map(product => product.url)).size, imported.length);
@@ -58,7 +58,14 @@ test('expanded catalog has distinct products and preserves official destinations
     assert.match(product.feedPrice.amount, /^\d+(?:\.\d+)?$/);
     assert.doesNotMatch(product.name.es, /\b(?:guess|mujer|niñ[oa]s?)\b/i);
   }
-  assert.ok(publicProducts.some(product => product.slug === 'dermforce-face-cream'));
+  const cosmetics = products.filter(product => product.category === 'skin-care' &&
+    product.photos[0]?.src.startsWith('/images/') && externalUrl(product.url));
+  assert.deepEqual(publicProducts.slice(0, cosmetics.length), cosmetics);
+  const rotation = publicProducts.slice(cosmetics.length);
+  assert.equal(rotation.length, 10);
+  assert.equal(rotation.filter(product => product.brand === 'Adidas').length, 5);
+  assert.equal(rotation.filter(product => product.type === 'eyewear').length, 5);
+  assert.equal(new Set(rotation.map(product => product.reference)).size, rotation.length);
   assert.equal(new Set(products.map(product => product.slug)).size, products.length);
   const listings = products.filter(product => product.destination);
   assert.equal(new Set(listings.map(product => product.destination)).size, listings.length);

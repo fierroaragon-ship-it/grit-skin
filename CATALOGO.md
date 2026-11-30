@@ -173,3 +173,23 @@ en la cuenta Awin de GritSkin para el destino en México. Para incorporar fichas
 la tienda, proporcionar los productos o planes aprobados, su enlace de seguimiento
 individual y sus imágenes oficiales autorizadas. Las promociones requieren el
 material oficial y sus condiciones y fechas de vigencia.
+
+## Ampliación comercial
+
+La cuadrícula reúne 30 productos. Las 22 fichas añadidas enlazan a las páginas
+individuales de Adidas México, Lacoste México, Terez & Honor y LentesWorld México.
+Los destinos verificados se conservan en `src/data/commercialProducts.js`.
+Las fichas nuevas se publican con texto hasta contar con fotografías de los feeds
+de Awin o con autorización de los comercios. Los ocho productos anteriores
+conservan sus recursos y enlaces.
+
+SmartBuyGlasses MX (128565) opera como LentesWorld México. Sus cuatro fichas y
+los tres destinos eSIM de Simbye (107814) usan enlaces oficiales directos mientras
+se incorporan los enlaces de seguimiento de GritSkin. Xcaret y Temptation enlazan
+a sus páginas oficiales de ofertas. El repositorio no tenía campañas previas de
+esas dos marcas que conservar. Atomix queda pendiente de identificar su tienda
+oficial.
+
+La cinta debajo del hero usa el creativo Adidas 3716681 de Awin y el recurso
+oficial de Temu ya presente en el proyecto. Quedan pendientes las versiones
+autorizadas para la cinta de las demás marcas afiliadas.

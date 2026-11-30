@@ -17,8 +17,7 @@ const expected = [
 
 test('five approved accessories preserve affiliate destinations and scoped filters', () => {
   assert.equal(accessoryProducts.length, 5);
-  assert.equal(products.length, 8);
-  assert.equal(new Set(products.map(p => p.slug)).size, 8);
+  assert.equal(new Set(products.map(p => p.slug)).size, products.length);
   for (const [model, category, mid, target] of expected) {
     const product = accessoryProducts.find(p => p.model === model);
     assert.equal(product.category, category);

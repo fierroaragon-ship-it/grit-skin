@@ -17,7 +17,7 @@ test('set preserves identity, original image and existing products without dupli
   assert.equal(product.officialName, 'The Essential Care Set');
   assert.equal(product.formerName, 'Grooming Essentials Pack');
   assert.equal(product.price, undefined);
-  assert.equal(new Set(products.map(p => p.slug)).size, 8);
+  assert.equal(new Set(products.map(p => p.slug)).size, products.length);
   assert.ok(products.some(p => p.slug === 'dermforce-face-cream'));
   assert.ok(products.some(p => p.slug === 'caffeine-hyaluronic-acid-eye-gel-patch'));
   assert.equal(product.presenter, '/images/hamburgueso/hamburgueso-mini-corvette.png');

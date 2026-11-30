@@ -23,11 +23,10 @@ test('category and search combine without mutating data', () => {
   assert.equal(sample.length, 1);
 });
 test('first confirmed catalog entry and approved host image', () => {
-  assert.equal(products.length, 8);
   assert.equal(products[0].slug, 'dermforce-face-cream');
   assert.equal(products[0].category, 'skin-care');
   assert.equal(filterProducts(products, { query: 'niacinamida', category: 'skin-care', need: 'hidratacion-facial' }).length, 1);
-  assert.equal(filterProducts(products, { category: 'grooming' }).length, 1);
+  assert.ok(filterProducts(products, { category: 'grooming' }).some(product => product.model === 'NU5089NE'));
   assert.deepEqual(filterProducts(products, { query: 'anything' }), []);
   assert.equal(host.image, '/images/hamburgueso/hamburgueso-presentando.png');
 });
@@ -45,4 +44,27 @@ test('need shortcuts require supporting products and are scoped by category', ()
   assert.equal(filterProducts(items, { need: need.id }).length, 2);
   assert.equal(filterProducts(items, { need: 'unsupported' }).length, 0);
   assert.equal(filterProducts(sample, { need: need.id }).length, 0);
+});
+
+test('expanded catalog has distinct products and preserves official destinations', () => {
+  assert.ok(products.length >= 30 && products.length <= 40);
+  assert.equal(new Set(products.map(product => product.slug)).size, products.length);
+  const listings = products.filter(product => product.destination);
+  assert.equal(new Set(listings.map(product => product.destination)).size, listings.length);
+  for (const product of listings) {
+    const destination = new URL(product.destination);
+    const url = new URL(product.url);
+    assert.equal(destination.protocol, 'https:');
+    assert.equal(url.protocol, 'https:');
+    if (product.sponsored) {
+      assert.equal(url.hostname, 'www.awin1.com');
+      assert.equal(url.searchParams.get('ued'), product.destination);
+    } else {
+      assert.equal(url.href, product.destination);
+    }
+    assert.equal(product.price, undefined);
+    assert.equal(product.availability, undefined);
+  }
+  assert.equal(filterProducts(products, { query: 'calzado' }).length, 6);
+  assert.equal(filterProducts(products, { query: 'footwear' }, 'en').length, 6);
 });

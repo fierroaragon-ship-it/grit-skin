@@ -571,3 +571,41 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 @media (max-width: 850px) {
   .home-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+.affiliate-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px clamp(16px, 4vw, 56px);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.affiliate-ribbon-window { flex: 1; min-width: 0; overflow: hidden; container-type: inline-size; }
+.affiliate-ribbon-track { display: flex; width: max-content; animation: ribbon-travel 36s linear infinite; }
+.affiliate-ribbon-track ul {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 100cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.affiliate-ribbon-track img { display: block; width: 84px; height: 38px; object-fit: contain; }
+.affiliate-ribbon-track.is-paused, .affiliate-ribbon:hover .affiliate-ribbon-track { animation-play-state: paused; }
+.affiliate-ribbon button {
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .affiliate-ribbon-track { animation: none; }
+  .affiliate-ribbon-track [aria-hidden], .affiliate-ribbon button { display: none; }
+}
+.travel-offers ul { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; list-style: none; }
+.text-product-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "presenter"; }
+.text-product-feature .dermforce-copy { max-width: 720px; }

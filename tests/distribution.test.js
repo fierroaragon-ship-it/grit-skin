@@ -19,7 +19,7 @@ test('compact listings, distinct category guides and internal destinations in bo
       for (const path of ['/', '/tienda', ...categories.map(category => `/${category.id}`)]) {
         const html = pages.get(path);
         const expected = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(path));
-        assert.equal((html.match(/class="product-card"/g) || []).length, expected.length, path);
+        assert.equal((html.match(/class="product-card(?: text-product-card)?"/g) || []).length, expected.length, path);
         assert.ok(!html.includes('class="dermforce-feature"'), 'full descriptions stay on detail pages');
         assert.ok(!html.includes('class="product-editorial"'));
         for (const product of expected) {
@@ -29,6 +29,11 @@ test('compact listings, distinct category guides and internal destinations in bo
       }
       assert.ok(!pages.get('/').includes('role="search"'));
       const home = pages.get('/');
+      assert.match(home, /grit-hero-ten-men-workshop\.png[\s\S]+?<\/section><section id="marcas-afiliadas"/);
+      assert.ok(home.includes('id="travel-title"'));
+      assert.ok(home.includes('https://simbye.com/'));
+      assert.ok(home.includes('https://www.xcaret.com/'));
+      assert.ok(home.includes('https://www.temptationresorts.com/'));
       assert.equal((home.match(/class="product-grid"/g) || []).length, 1);
       assert.ok(home.includes('href="#catalogo" class="button primary"'));
       assert.ok(home.includes(lang === 'es' ? 'Explorar productos' : 'Explore products'));
@@ -38,7 +43,7 @@ test('compact listings, distinct category guides and internal destinations in bo
       const shop = pages.get('/tienda');
       assert.equal((shop.match(/class="product-grid"/g) || []).length, 1);
       assert.ok(!shop.includes('class="category-navigation"'));
-      assert.ok(shop.indexOf('id="cuidado-360"') > shop.lastIndexOf('class="product-card"'));
+      assert.ok(shop.indexOf('id="cuidado-360"') > shop.lastIndexOf('class="product-card'));
       assert.ok(shop.includes('https://go.hotmart.com/J108158867M'));
       const guides = new Set();
       for (const category of categories) {
@@ -53,8 +58,13 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.equal(guides.size, 3);
       for (const product of products) {
         const detail = pages.get(`/producto/${product.slug}`);
-        assert.ok(detail.includes('class="dermforce-feature"'));
-        assert.ok(detail.includes('class="product-editorial"'));
+        if (product.photos.length) {
+          assert.ok(detail.includes('class="dermforce-feature"'));
+          assert.ok(detail.includes('class="product-editorial"'));
+        } else {
+          assert.ok(detail.includes('class="dermforce-feature text-product-feature"'));
+          assert.ok(!detail.includes('class="dermforce-photo-frame"'));
+        }
         assert.ok(detail.includes(product.presenter || '/images/hamburgueso/hamburgueso-presentando.png'));
       }
       for (const [path, html] of pages) {

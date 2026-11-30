@@ -3,6 +3,7 @@ import useCardEntrance from './useCardEntrance.js';
 import StyleAccessories from './StyleAccessories.jsx';
 import HomePartners from './HomePartners.jsx';
 import BrandPartners from './BrandPartners.jsx';
+import { AffiliateRibbon, TravelOffers } from './CommercialExtras.jsx';
 import { withDevelopmentDate } from './data/developmentNavigation.js';
 import { categories, products, host, availableNeeds, filterProducts, externalUrl, resolvePage } from './data/catalog.js';
 
@@ -79,25 +80,28 @@ function Photo({ src, alt, compactError = false, ...props }) {
   useEffect(() => setFailed(false), [src]);
   return src && !failed ? <img src={src} alt={alt} onError={() => setFailed(true)} {...props} /> : <div className={compactError ? "product-photo-error" : "photo-placeholder"} role="img" aria-label={alt}>{alt}</div>;
 }
+function productLinkRel(product) {
+  return product.sponsored === false ? 'noopener noreferrer' : 'sponsored noopener noreferrer';
+}
 function StoreLink({ product, t }) {
   const href = externalUrl(product.url);
-  return href ? <a className="button primary" href={href} target="_blank" rel="sponsored noopener noreferrer">{product.ctaLabel?.[t.home === 'Inicio' ? 'es' : 'en'] || `${product.cta === 'offer' ? t.offer : t.view} ${t.at} ${product.store}`}  <span aria-hidden="true">↗</span></a> : <p className="muted">{t.noLink}</p>;
+  return href ? <a className="button primary" href={href} target="_blank" rel={productLinkRel(product)}>{product.ctaLabel?.[t.home === 'Inicio' ? 'es' : 'en'] || `${product.cta === 'offer' ? t.offer : t.view} ${t.at} ${product.store}`}  <span aria-hidden="true">↗</span></a> : <p className="muted">{t.noLink}</p>;
 }
 function ProductFeature({ product, lang, t, detail = false }) {
   const spanish = lang === 'es';
   const photo = product.photos[0];
   const Title = detail ? 'h1' : 'h3';
-  return <article className="dermforce-feature" id={product.slug}>
-    <div className="dermforce-visual">
-      <a className="dermforce-photo-frame" href={product.url} target="_blank" rel="sponsored noopener noreferrer" aria-label={product.ctaLabel[lang]}><Photo src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" compactError={product.accessory} /></a>
-    </div>
+  return <article className={photo ? "dermforce-feature" : "dermforce-feature text-product-feature"} id={product.slug}>
+    {photo && <div className="dermforce-visual">
+      <a className="dermforce-photo-frame" href={product.url} target="_blank" rel={productLinkRel(product)} aria-label={product.ctaLabel[lang]}><Photo src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" compactError={product.accessory} /></a>
+    </div>}
     <div className="dermforce-copy"><p className="kicker">{product.kicker?.[lang] || (spanish ? 'SKIN CARE · HIDRATACIÓN FACIAL' : 'SKIN CARE · FACIAL HYDRATION')}</p><p className="dermforce-brand">{product.brand}</p><Title>{product.name[lang]}</Title>{product.model && <p className="product-model">{product.model} · {product.color[lang]}</p>}{(product.officialName || product.originalName) && <p className="product-official-name">{product.officialName || product.originalName}{product.formerName && <><br /><small>{spanish ? 'Antes: ' : 'Previously: '}{product.formerName}</small></>}</p>}{product.hook && <p className="product-hook">{product.hook[lang]}</p>}<p>{product.description[lang]}</p>
-      <p className="dermforce-feature-label">{product.featureTitle?.[lang] || (spanish ? 'Características según el fabricante' : 'Features according to the manufacturer')}</p><ul>{product.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
+      {product.features[lang].length > 0 && <><p className="dermforce-feature-label">{product.featureTitle?.[lang] || (spanish ? 'Características según el fabricante' : 'Features according to the manufacturer')}</p><ul>{product.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul></>}
       {product.note && <p className="product-specification-note">{product.note[lang]}</p>}
       {product.editorial && <aside className="product-editorial"><p className="dermforce-feature-label">{spanish ? 'Opinión editorial de Hamburgueso' : 'Hamburgueso’s editorial opinion'}</p><p>{product.editorial[lang]}</p>{product.slug === 'grooming-essentials-pack' && <Link className="text-link" href="/producto/caffeine-hyaluronic-acid-eye-gel-patch">{spanish ? 'Ver los parches por separado' : 'View the eye patches separately'} →</Link>}</aside>}
-      <a className="button primary" href={product.url} target="_blank" rel="sponsored noopener noreferrer">{product.ctaLabel[lang]} <span aria-hidden="true">↗</span></a>
+      <a className="button primary" href={product.url} target="_blank" rel={productLinkRel(product)}>{product.ctaLabel[lang]} <span aria-hidden="true">↗</span></a>
       {product.presenter && <p className="product-commission">{spanish ? 'Podemos recibir una comisión si compras desde estos enlaces.' : 'We may earn a commission if you buy through these links.'}</p>}
-      {product.accessory ? <p className="dermforce-shipping">{spanish ? 'Consulta precio, tallas, disponibilidad y condiciones en la tienda oficial.' : 'Check pricing, sizes, availability and terms at the official store.'}</p> : <p className="dermforce-shipping">{spanish ? 'Envío internacional a México. Consulta costos de envío y posibles cargos de importación.' : 'International shipping to Mexico. Check shipping costs and possible import charges.'}</p>}
+      {(product.accessory || !photo) ? <p className="dermforce-shipping">{spanish ? 'Consulta precio, tallas, disponibilidad y condiciones en la tienda oficial.' : 'Check pricing, sizes, availability and terms at the official store.'}</p> : <p className="dermforce-shipping">{spanish ? 'Envío internacional a México. Consulta costos de envío y posibles cargos de importación.' : 'International shipping to Mexico. Check shipping costs and possible import charges.'}</p>}
       {!detail && <Link className="text-link" href={`/producto/${product.slug}`}>{spanish ? 'Ver ficha del producto' : 'View product details'} →</Link>}
     </div>
     <figure className="dermforce-host"><img className={product.presenterLayout === 'landscape' ? 'presenter-landscape' : undefined} src={product.presenter || host.image} alt={product.presenterAlt?.[lang] || (spanish ? 'Hamburgueso presenta la selección de Gritskin' : 'Hamburgueso presents the Gritskin selection')} width={product.presenterWidth || 1122} height={product.presenterHeight || 1402} loading={product.accessory ? "eager" : "lazy"} decoding="async" /><figcaption>{product.presenterCaption?.[lang] || (spanish ? 'Hamburgueso · Tu anfitrión Gritskin' : 'Hamburgueso · Your Gritskin host')}</figcaption></figure>
@@ -106,15 +110,15 @@ function ProductFeature({ product, lang, t, detail = false }) {
 function ProductCard({ product, lang, t, compact }) {
   const photo = product.photos[0];
   const href = `/producto/${product.slug}`;
-  return <article className="product-card" id={product.slug}>
-    <Link className="product-card-photo" href={href} aria-label={product.name[lang]}>
+  return <article className={photo ? "product-card" : "product-card text-product-card"} id={product.slug}>
+    {photo && <Link className="product-card-photo" href={href} aria-label={product.name[lang]}>
       <Photo src={photo.src} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" decoding="async" compactError />
-    </Link>
+    </Link>}
     <div className="product-card-copy">
       <p className="kicker">{product.brand}</p>
       <h3><Link href={href}>{product.name[lang]}</Link></h3>
       {product.model && <p className="product-card-model">{product.model} · {product.color[lang]}</p>}
-      {!compact && <p className="product-card-description">{product.hook[lang]}</p>}
+      {(!compact || !photo) && <p className={compact ? "muted" : "product-card-description"}>{product.hook[lang]}</p>}
       <div className="product-card-actions">
         <StoreLink product={product} t={t} />
         <Link className="text-link" href={href}>{lang === 'es' ? 'Ver detalles' : 'View details'} →</Link>
@@ -267,8 +271,8 @@ export default function App() {
   useEffect(() => { document.title = `${page.category?.name || (page.type === 'shop' ? t.shop : page.type === 'about' ? t.aboutPage : page.type === 'guides' ? t.guides : page.type === 'host' ? 'Hamburgueso' : product?.name[lang] || t.home)} | Gritskin`; }, [path, lang, product]);
   return <><a className="skip-link" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a><div className="announcement">{lang === 'es' ? 'Cuidado personal. Esenciales. Buenas decisiones.' : 'Personal care. Essentials. Thoughtful choices.'}</div><Header lang={lang} setLang={setLang} page={page} path={path} t={t} />
     <main id="contenido">
-      {page.type === 'home' && <><section className="hero"><picture className="hero-picture"><source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" /><img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} /></picture><div className="hero-shade" aria-hidden="true" /><div className="hero-copy"><p className="kicker">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.intro}</p><div className="hero-actions"><a href="#catalogo" className="button primary">{t.explore} <span aria-hidden="true">↓</span></a><a href="/tienda" className="button hero-secondary">{lang === 'es' ? 'Ver catálogo' : 'View catalog'} <span aria-hidden="true">→</span></a></div></div><span className="hero-caption">GRIT SKIN / EVERYDAY GRIT</span></section><Catalog t={t} lang={lang} home /><EbookFeature lang={lang} shop /><MotionRibbons lang={lang} /><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
-      {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><Catalog t={t} lang={lang} search={search} /><EbookFeature lang={lang} shop /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
+      {page.type === 'home' && <><section className="hero"><picture className="hero-picture"><source type="image/webp" srcSet="/images/grit-hero-ten-men-workshop.webp" /><img className="hero-photo" loading="eager" decoding="async" fetchPriority="high" width="2100" height="749" src="/images/grit-hero-ten-men-workshop.png" alt={lang === 'es' ? 'Diez integrantes reunidos en un taller, con poses naturales' : 'Ten men together in a workshop, in natural poses'} /></picture><div className="hero-shade" aria-hidden="true" /><div className="hero-copy"><p className="kicker">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.intro}</p><div className="hero-actions"><a href="#catalogo" className="button primary">{t.explore} <span aria-hidden="true">↓</span></a><a href="/tienda" className="button hero-secondary">{lang === 'es' ? 'Ver catálogo' : 'View catalog'} <span aria-hidden="true">→</span></a></div></div><span className="hero-caption">GRIT SKIN / EVERYDAY GRIT</span></section><AffiliateRibbon lang={lang} /><Catalog t={t} lang={lang} home /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><MotionRibbons lang={lang} /><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
+      {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><Catalog t={t} lang={lang} search={search} /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
       {page.type === 'category' && <><div className={`page-intro section ${page.category.id === 'skin-care' ? 'category-intro-preview' : ''}`}><Link className="text-link" href="/">{t.home} /</Link><p className="kicker">GRIT SKIN · {page.category.number}</p><h1>{page.category.name}</h1><p>{page.category.description[lang]}</p><Photo className="category-page-cover" src={page.category.image} alt={page.category.imageAlt[lang]} width={page.category.imageWidth} height={page.category.imageHeight} loading="lazy" /><CategoryHost lang={lang} category={page.category} /></div>{products.some(product => product.category === page.category.id) && <Catalog t={t} lang={lang} category={page.category} search={search} />}{categoryGuides[page.category.id] && <CategoryGuide category={page.category} lang={lang} />}</>}
       {page.type === 'about' && <About lang={lang} t={t} />}
       {page.type === 'host' && <><Host t={t} /><section className="section host-guide-link"><p className="kicker">HAMBURGUESO</p><h2>{lang === 'es' ? 'Un consejo y seguimos.' : 'A quick tip before you go.'}</h2><Link className="button primary" href="/rutinas-y-guias">{t.guides} →</Link></section></>}

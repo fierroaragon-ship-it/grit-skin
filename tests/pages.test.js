@@ -73,7 +73,8 @@ test('pages render in both languages with real images, working destinations and 
           const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
           assert.equal(html.split(`id="${product.slug}"`).length - 1, 1);
           for (const value of pathname === '/' ? [product.name[lang]] : [product.name[lang], product.hook[lang]]) assert.ok(html.includes(escape(value)), value);
-          assert.ok(html.includes(`href="${escape(product.url)}" target="_blank" rel="sponsored noopener noreferrer"`));
+          const rel = product.sponsored === false ? 'noopener noreferrer' : 'sponsored noopener noreferrer';
+          assert.ok(html.includes(`href="${escape(product.url)}" target="_blank" rel="${rel}"`));
         }
 
         assert.equal(html.includes(lang === 'es' ? 'Explora por necesidad' : 'Explore by need'), hasProduct && pathname !== '/', 'need shortcuts belong to searchable catalogs');

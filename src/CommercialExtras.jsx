@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TravelGlobe from './TravelGlobe.jsx';
 
 const affiliateBrands = [
   { name: 'Terez & Honor' },
@@ -57,7 +58,7 @@ const travelCards = [
 export function TravelOffers({ lang }) {
   return <section className="section travel-offers" aria-labelledby="travel-title">
     <h2 id="travel-title">{lang === 'es' ? 'Conectividad y viajes' : 'Connectivity and travel'}</h2>
-    <div className="travel-grid">{travelCards.map(card => <article key={card.title} className={card.featured ? 'travel-card travel-feature' : 'travel-card'}>
+    <div className="travel-grid">{travelCards.map(card => <article key={card.title} id={`viajes-${card.title.toLowerCase()}`} className={card.featured ? 'travel-card travel-feature' : 'travel-card'}>
       <div>
         <h3>{card.featured ? <TravikWordmark /> : card.title}</h3>
         <p>{card[lang]}</p>
@@ -65,6 +66,14 @@ export function TravelOffers({ lang }) {
           <a key={item.url.en} className="button primary" href={item.url[lang]} target="_blank" rel="noopener noreferrer">{item.name[lang]} <span aria-hidden="true">↗</span></a>
         )}</div>
       </div>
+      {card.featured && <div className="travel-network">
+        <TravelGlobe />
+        <nav aria-label={lang === 'es' ? 'Opciones de viaje y conectividad' : 'Travel and connectivity options'}>
+          {travelCards.filter(item => !item.featured).map(item =>
+            <a key={item.title} href={`#viajes-${item.title.toLowerCase()}`}>{item.title}</a>
+          )}
+        </nav>
+      </div>}
     </article>)}</div>
   </section>;
 }

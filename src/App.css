@@ -633,6 +633,17 @@ html { scroll-padding-top: 82px; }
 .travel-card h3 { margin-bottom: 8px; font-weight: 800; }
 .travel-card p { line-height: 1.55; }
 .travel-feature { grid-column: 1 / -1; background: var(--detail-cream); }
+.travel-feature { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(20px, 4vw, 52px); }
+.travel-network { min-width: 0; padding: 12px; border-radius: 14px; background: #171217; color: var(--ivory); }
+.travel-network nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.travel-network nav a { padding: 7px 10px; border: 1px solid #f39ab766; border-radius: 100px; font-size: 13px; }
+.travel-network nav a:hover { background: var(--grit-pink); color: var(--ink); }
+.travel-globe { position: relative; isolation: isolate; width: min(100%, 365px); aspect-ratio: 1; margin-inline: auto; }
+.travel-globe canvas { position: absolute; inset: 22%; width: 56%; height: 56%; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #4a293a, #100e10 76%); box-shadow: 0 0 34px #f39ab749; }
+.travel-globe-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 2; }
+.travel-globe-grid { stroke: #fff; opacity: .28; }
+.travel-globe-orbit { stroke: var(--grit-pink); opacity: .65; transform: rotate(-24deg); transform-origin: 450px 450px; }
+.travel-globe-orbit.alternate { stroke: #fff; opacity: .36; transform: rotate(23deg); }
 @font-face {
   font-family: 'Travik Sora';
   src: url('/fonts/travik-sora-700.woff2') format('woff2');
@@ -690,6 +701,8 @@ html { scroll-padding-top: 82px; }
 }
 @media (max-width: 540px) {
   .home-catalog .product-grid, .travel-grid { grid-template-columns: 1fr; }
+  .travel-feature { grid-template-columns: 1fr; }
+  .travel-globe { width: min(100%, 270px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .moto-rider { left: auto; right: var(--gutter); }

@@ -72,7 +72,7 @@ function MotionRibbons({ lang }) {
   return <section className={`motion-ribbons${paused || reduced ? ' is-paused' : ''}`} aria-label={lang === 'es' ? 'El universo Gritskin' : 'The Gritskin universe'}>
     <div className="ribbon-controls"><span>{lang === 'es' ? 'GRIT SKIN · CUIDADO EN MOVIMIENTO' : 'GRIT SKIN · CARE IN MOTION'}</span><button type="button" className="ribbon-pause" aria-controls="grit-ribbons" aria-pressed={paused || reduced} disabled={reduced} onClick={() => setPaused(value => !value)}>{reduced ? (lang === 'es' ? 'Movimiento reducido activo' : 'Reduced motion enabled') : paused ? (lang === 'es' ? 'Reanudar cintas' : 'Resume ribbons') : (lang === 'es' ? 'Pausar cintas' : 'Pause ribbons')}</button></div>
     <p className="sr-only">{rows.flat().join(' · ')}</p>
-    <div id="grit-ribbons" className="ribbon-stage" aria-hidden="true">{rows.map((items, row) => <div key={row} className={`ribbon-band ribbon-band-${row}`}><div className="ribbon-track">{[0, 1].map(copy => <div className="ribbon-group" key={copy}>{items.map(item => <React.Fragment key={item}><span className="ribbon-word">{item}</span><span className="ribbon-mark">✳</span></React.Fragment>)}<img className="ribbon-logo" src={row === 0 ? '/images/grit-logo-black.svg' : '/images/grit-logo-white.png'} alt="" width="100" height="77" /><span className="ribbon-mark">✳</span></div>)}</div></div>)}</div>
+    <div id="grit-ribbons" className="ribbon-stage" aria-hidden="true">{rows.map((items, row) => <div key={row} className={`ribbon-band ribbon-band-${row}`}><div className="ribbon-track">{[0, 1].map(copy => <div className="ribbon-group" key={copy}>{items.map(item => <React.Fragment key={item}><span className="ribbon-word">{item}</span><span className="ribbon-mark">✳</span></React.Fragment>)}<img className="ribbon-logo" src="/images/grit-logo-white.png" alt="" width="100" height="77" /><span className="ribbon-mark">✳</span></div>)}</div></div>)}</div>
   </section>;
 }
 function Photo({ src, alt, compactError = false, ...props }) {
@@ -230,7 +230,12 @@ function HostPose({ pose }) {
   return image ? <Photo src={image} className={`host-inline-image host-pose-${pose}`} alt="Hamburgueso" width="1122" height="1402" loading="lazy" decoding="async" /> : null;
 }
 function Welcome({ lang }) {
-  return <aside className="host-welcome"><HostPose pose="welcome" /><div className="welcome-copy"><h2>{lang === 'es' ? 'Hamburgueso dice' : 'Hamburgueso says'}</h2><p>{lang === 'es' ? 'La cara de lunes no tiene que durar toda la semana.' : 'Your Monday face doesn’t have to last all week.'}</p><Link href="/hamburgueso" className="button primary">{lang === 'es' ? 'Un consejo y seguimos.' : 'A quick tip before you go.'} <span aria-hidden="true">→</span></Link></div></aside>;
+  return <aside className="host-welcome"><div className="host-wave">
+    <HostPose pose="welcome" />
+    <svg className="host-wave-hand" viewBox="0 0 320 400" aria-hidden="true" focusable="false">
+      <image href={host.poses.welcome} width="320" height="400" />
+    </svg>
+  </div><div className="welcome-copy"><h2>{lang === 'es' ? 'Hamburgueso dice' : 'Hamburgueso says'}</h2><p>{lang === 'es' ? 'La cara de lunes no tiene que durar toda la semana.' : 'Your Monday face doesn’t have to last all week.'}</p><Link href="/hamburgueso" className="button primary">{lang === 'es' ? 'Un consejo y seguimos.' : 'A quick tip before you go.'} <span aria-hidden="true">→</span></Link></div></aside>;
 }
 const motorcycle = '/images/hamburgueso/hamburgueso-motocicleta.png';
 
@@ -354,13 +359,13 @@ export default function App() {
         <HamburguesoRide lang={lang} />
         <Catalog t={t} lang={lang} home />
         <Welcome lang={lang} />
-        <Community lang={lang} />
         <section className="section home-style" aria-labelledby="home-style-title">
           <h2 id="home-style-title">{lang === 'es' ? 'Y el estilo también cuenta.' : 'And style matters too.'}</h2>
           <div className="product-grid">{publicProducts.filter(product => product.category !== 'skin-care').map(product => <ProductCard key={product.slug} product={product} lang={lang} t={t} compact />)}</div>
         </section>
         <AffiliateRibbon lang={lang} />
         <TravelOffers lang={lang} />
+        <Community lang={lang} />
         <EbookFeature lang={lang} shop />
         <MotionRibbons lang={lang} />
         <HomePartners lang={lang} search={search} />
@@ -372,5 +377,5 @@ export default function App() {
       {page.type === 'guides' && <><section className="section page-intro"><p className="kicker">{lang === 'es' ? 'APRENDE CON HAMBURGUESO' : 'LEARN WITH HAMBURGUESO'}</p><h1>{t.guides}</h1><p>{lang === 'es' ? 'Ideas sencillas para cuidarte, comparar y elegir a tu ritmo.' : 'Simple ideas to care for yourself, compare and choose at your own pace.'}</p></section><RoutineGuide lang={lang} /><section className="section tips"><p className="kicker">HAMBURGUESO</p><h2>{t.tipsTitle}</h2><div className="tips-grid">{t.tips.map(([title, text], i) => <article key={title}><span className="category-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section><EbookFeature lang={lang} /><BeardCourseFeature lang={lang} /></>}
       {page.type === 'product' && product && <section className="section product-detail"><Link className="text-link" href={`/${product.category}`}>← {categories.find(c => c.id === product.category)?.name}</Link><ProductFeature product={product} lang={lang} t={t} detail /></section>}
       {(page.type === 'missing' || (page.type === 'product' && !product)) && <section className="section not-found"><p className="kicker">GRIT SKIN</p><h1>{page.type === 'product' ? t.productMissing : t.missing}</h1><p>{page.type === 'product' ? t.productMissingText : t.missingText}</p><Link href="/" className="button primary">{t.back} →</Link></section>}
-    </main><aside className="affiliate section"><span aria-hidden="true">↗</span><div><p className="kicker">{lang === 'es' ? 'HAMBURGUESO TE RECUERDA' : 'A REMINDER FROM HAMBURGUESO'}</p><h2>{t.affiliate}</h2><p>{t.notice}</p></div></aside>{!['home', 'shop'].includes(page.type) && <BrandPartners lang={lang} search={search} placement="footer" />}<footer className="footer section"><div><Link href="/" className="footer-brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo.png" alt="Grit Skin" width="586" height="450" loading="lazy" /></Link><p>{t.footer}</p></div><div className="footer-links"><Link href="/rutinas-y-guias">{t.guides}</Link><Link href="/sobre-gritskin" aria-current={page.type === 'about' ? 'page' : undefined}>{t.aboutPage}</Link><Link href="/hamburgueso">{t.host}</Link>{categories.map(c => <Link key={c.id} href={`/${c.id}`}>{c.name}</Link>)}</div><p className="copyright">© {new Date().getFullYear()} Gritskin</p></footer></>;
+    </main><aside className="affiliate section"><span aria-hidden="true">↗</span><div><p className="kicker">{lang === 'es' ? 'HAMBURGUESO TE RECUERDA' : 'A REMINDER FROM HAMBURGUESO'}</p><h2>{t.affiliate}</h2><p>{t.notice}</p></div></aside>{!['home', 'shop'].includes(page.type) && <BrandPartners lang={lang} search={search} placement="footer" />}<footer className="footer section"><div><Link href="/" className="footer-brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo-white.png" alt="Grit Skin" width="1431" height="1099" loading="lazy" /></Link><p>{t.footer}</p></div><div className="footer-links"><Link href="/rutinas-y-guias">{t.guides}</Link><Link href="/sobre-gritskin" aria-current={page.type === 'about' ? 'page' : undefined}>{t.aboutPage}</Link><Link href="/hamburgueso">{t.host}</Link>{categories.map(c => <Link key={c.id} href={`/${c.id}`}>{c.name}</Link>)}</div><p className="copyright">© {new Date().getFullYear()} Gritskin</p></footer></>;
 }

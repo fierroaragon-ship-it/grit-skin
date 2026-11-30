@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 
-const logos = [
+const affiliateBrands = [
+  { name: 'Terez & Honor' },
   { name: 'Adidas', src: '/images/adidas-awin-3716681-original.png', width: 622, height: 391 },
+  { name: 'Lacoste' },
+  { name: 'SmartBuyGlasses' },
+  { name: 'Temptation' },
+  { name: 'Xcaret' },
+  { name: 'Kiwi' },
+  { name: 'Simbye' },
+  { name: 'WAU' },
+  { name: 'Lapert' },
   { name: 'Temu', src: '/images/temu-official-logo.png', width: 125, height: 125 },
 ];
 
@@ -12,12 +21,14 @@ export function AffiliateRibbon({ lang }) {
     <div className="affiliate-ribbon-window" id="affiliate-ribbon-logos">
       <div className={paused ? 'affiliate-ribbon-track is-paused' : 'affiliate-ribbon-track'}>
         {[false, true].map(copy => <ul key={String(copy)} aria-hidden={copy || undefined}>
-          {logos.map(logo => <li key={logo.name}><img src={logo.src} alt={copy ? '' : logo.name} width={logo.width} height={logo.height} /></li>)}
+          {affiliateBrands.map(({ name, src, width, height }) => <li key={name}>
+            {src ? <img src={src} alt={copy ? '' : name} width={width} height={height} /> : <span>{name}</span>}
+          </li>)}
         </ul>)}
       </div>
     </div>
     <button type="button" aria-controls="affiliate-ribbon-logos" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
-      {spanish ? 'Pausar logotipos' : 'Pause logos'}
+      {spanish ? 'Pausar cinta' : 'Pause ribbon'}
     </button>
   </section>;
 }

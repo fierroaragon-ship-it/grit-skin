@@ -35,17 +35,22 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.ok(home.includes('https://www.xcaret.com/'));
       assert.ok(home.includes('https://www.temptationresorts.com/'));
       assert.equal((home.match(/class="product-grid"/g) || []).length, 1);
-      assert.ok(home.includes('href="#catalogo" class="button hero-cta"'));
+      assert.ok(home.includes('href="#catalogo" class="button primary"'));
       const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
-      assert.ok(hero.includes(lang === 'es' ? 'Cuidado personal masculino.' : 'Men’s personal care.'));
-      assert.ok(hero.includes('SKINCARE · GROOMING · LIFESTYLE'));
-      assert.ok(hero.includes(lang === 'es' ? 'Esenciales bien elegidos para hombres que prefieren calidad, no ruido.' : 'Well-chosen essentials for men who prefer quality over noise.'));
-      assert.ok(hero.includes(lang === 'es' ? 'Explorar colección' : 'Explore collection'));
-      assert.equal((hero.match(/<a\s/g) || []).length, 1);
+      assert.ok(hero.includes(lang === 'es' ? 'Cuidado real.' : 'Real care.'));
+      assert.ok(hero.includes(lang === 'es' ? 'GRIT SKIN · PARA LA VIDA REAL' : 'GRIT SKIN · FOR REAL LIFE'));
+      assert.ok(hero.includes(lang === 'es' ? 'Explorar productos' : 'Explore products'));
+      assert.equal((hero.match(/<a\s/g) || []).length, 2);
+      assert.ok(hero.includes('href="/tienda" class="button hero-secondary"'));
+      const ribbon = home.match(/<section id="marcas-afiliadas"[\s\S]*?<\/section>/)[0];
+      for (const brand of ['Terez &amp; Honor', 'Adidas', 'Lacoste', 'SmartBuyGlasses', 'Temptation', 'Xcaret', 'Kiwi', 'Simbye', 'WAU', 'Lapert', 'Temu']) {
+        assert.ok(ribbon.includes(brand), brand);
+      }
       assert.ok(home.indexOf('id="cuidado-360"') > home.lastIndexOf('class="product-card"'));
       assert.ok(home.indexOf('id="marcas-inicio"') > home.indexOf('id="cuidado-360"'));
       const shop = pages.get('/tienda');
-      assert.equal(shop.match(/<section class="hero"[\s\S]*?<\/section>/)[0], hero);
+      assert.match(shop, /<section class="section shop-intro">[\s\S]*?<img/);
+      assert.ok(!shop.includes('class="hero-photo"'));
       assert.equal((shop.match(/class="product-grid"/g) || []).length, 1);
       assert.ok(!shop.includes('class="category-navigation"'));
       assert.ok(shop.indexOf('id="cuidado-360"') > shop.lastIndexOf('class="product-card'));

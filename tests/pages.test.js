@@ -16,7 +16,7 @@ test('pages render in both languages with real images, working destinations and 
         globalThis.location = { pathname, search: '' };
         const html = renderToStaticMarkup(React.createElement(App));
         assert.ok(html.includes('Grit Skin'));
-        const expectedPose = { '/': 'saludando', '/rutinas-y-guias': 'explicando', '/hamburgueso': 'presentando' }[pathname];
+        const expectedPose = { '/': 'saludando', '/tienda': 'senalando-derecha', '/rutinas-y-guias': 'explicando', '/hamburgueso': 'presentando' }[pathname];
         const hostImages = [...html.matchAll(/<img[^>]+src="(\/images\/hamburgueso\/[^"]+)"/g)];
         const pageProducts = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(pathname));
         const hasProduct = pageProducts.length > 0;
@@ -85,7 +85,7 @@ test('pages render in both languages with real images, working destinations and 
         assert.equal((html.match(/id="dermforce-face-cream"/g) || []).length, pageProducts.some(product => product.slug === 'dermforce-face-cream') ? 1 : 0, 'no duplicate product in a page');
         if (pathname.startsWith('/producto/')) assert.ok(html.includes(lang === 'es' ? 'Producto no disponible' : 'Product unavailable'));
         if (['/skin-care', '/grooming', '/mens-essentials', '/smart-finds'].includes(pathname)) assert.ok(html.includes('class="host-note"'), 'category host intro');
-        if (pathname === '/' || pathname === '/tienda') {
+        if (pathname === '/') {
           const heroImage = html.match(/<img[^>]*class="hero-photo"[^>]*>/)[0];
           assert.ok(heroImage.includes('src="/images/grit-hero-ten-men-workshop.png"'), 'approved ten-person cover');
           assert.ok(heroImage.includes('loading="eager"'), 'hero must not be lazy-loaded');

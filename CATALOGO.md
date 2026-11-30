@@ -227,3 +227,40 @@ Se consultaron los catálogos oficiales y las fichas de los programas de Awin. E
 | Lacoste | [Cartera Mediana de Piel FG para Hombre · NH1112FG](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dw374cd7d1/NH1112FG_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |
 | Lacoste | [Cinturón de Piel para Hombre · RC4082](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dwe85f3f36/RC4082_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |
 | Lacoste | [Neceser Neocroc · NU5089NE](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dw8c98491f/NU5089NE_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |
+
+## Selección del feed oficial de Awin
+
+La primera selección tiene 50 fichas del feed, incluidas 42 de Adidas MX y
+8 lentes masculinos de SmartBuyGlasses MX. Se mantienen además las tres fichas
+de cuidado personal de Terez & Honor. El escaparate usa los enlaces
+`aw_deep_link` del feed sin reescribirlos y sirve 50 fotografías locales.
+La curaduría se define por referencia y modelo en `scripts/awin-selection.tsv`.
+Las fotos de las 16 referencias Lacoste seleccionadas no pasaron la validación:
+el CDN original devuelve HTTP 403 y Awin devuelve una imagen provisional de
+70 × 70. Lacoste permanece pendiente de fotos utilizables del feed. Los
+accesorios Lacoste anteriores no tuvieron coincidencia exacta en la exportación.
+
+Coincidencias anteriores incorporadas: Samba OG B75806, Japan KK4976, SL 72 RS
+IG2132, Campus 00s KH9772, gorra JY0939 y bolsa JM7152. Se conservan las rutas
+y textos editoriales de esas fichas. La gorra y la bolsa ya estaban visibles.
+Las cuatro referencias anteriores de SmartBuyGlasses no aparecen por ID en el
+feed. Los ocho modelos publicados son Ray-Ban RB3025 y RB2140, Oakley OO9102
+y OO9013, Tom Ford FT0237 y FT0539, y Prada PR B54S y PR C09S.
+
+El importe y la moneda se conservan juntos en los datos importados. En este
+archivo, Adidas y Lacoste están etiquetados en USD y SmartBuyGlasses en MXN.
+El escaparate remite al comercio para consultar el precio vigente.
+
+Para actualizar en macOS con Python 3, curl y sips:
+
+```sh
+python3 scripts/import-awin.py /ruta/local/datafeed_3132227.zip
+```
+
+El importador acepta también CSV y CSV.GZ. El TSV permite ajustar la selección
+y cambiar el orden de prioridad. Usar un solo modelo por familia y mantener
+el slug existente al recuperar una ficha. El importador comprueba el comercio,
+el afiliado, la moneda y las dimensiones de imagen. Solo escribe el catálogo
+cuando valida 42 referencias de moda y 8 modelos de lentes. Revisa las
+diferencias antes de preparar el JSON y los archivos de imagen seleccionados.
+El ZIP, el CSV original y las claves se conservan fuera de Git.

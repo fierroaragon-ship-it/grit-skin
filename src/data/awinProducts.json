@@ -1,0 +1,1152 @@
+[
+  {
+    "slug": "adidas-samba-og-b75806",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Tenis Samba OG Blanco - Unisex",
+      "en": "Samba OG Shoes"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388182520&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/tenis-samba-og/B75806.html",
+    "feedPrice": {
+      "amount": "2399.00",
+      "currency": "USD"
+    },
+    "reference": "B75806",
+    "photo": {
+      "src": "/images/awin/adidas-samba-og-b75806.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-backpack-with-pencil-case",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila Con Estuche Olive Strata",
+      "en": "Backpack with Pencil Case"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44569248327&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila-con-estuche/JD3091.html",
+    "feedPrice": {
+      "amount": "799.00",
+      "currency": "USD"
+    },
+    "reference": "JD3091",
+    "photo": {
+      "src": "/images/awin/adidas-backpack-with-pencil-case.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-trefoil-essentials-polo",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Playera Polo Trefoil Essentials Negro - Hombre",
+      "en": "Trefoil Essentials Polo"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45301501947&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/playera-polo-trefoil-essentials/KS8904.html",
+    "feedPrice": {
+      "amount": "799.00",
+      "currency": "USD"
+    },
+    "reference": "KS8904",
+    "photo": {
+      "src": "/images/awin/adidas-trefoil-essentials-polo.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-japan-kk4976",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Tenis Japan Core Blanco - Unisex",
+      "en": "Japan Shoes"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388186555&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/tenis-japan/KK4976.html",
+    "feedPrice": {
+      "amount": "2999.00",
+      "currency": "USD"
+    },
+    "reference": "KK4976",
+    "photo": {
+      "src": "/images/awin/adidas-japan-kk4976.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-gorra-jy0939",
+    "type": "accessories",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Gorra Essentials Climacool Negro",
+      "en": "Essentials CLIMACOOL Cap"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44760210448&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/gorra-essentials-climacool/JY0939.html",
+    "feedPrice": {
+      "amount": "399.00",
+      "currency": "USD"
+    },
+    "reference": "JY0939",
+    "photo": {
+      "src": "/images/awin/adidas-gorra-jy0939.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-linear-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila Linear Dark Azul",
+      "en": "Linear Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=39840847341&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila-linear/IN6120.html",
+    "feedPrice": {
+      "amount": "699.00",
+      "currency": "USD"
+    },
+    "reference": "IN6120",
+    "photo": {
+      "src": "/images/awin/adidas-linear-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-essentials-warm-up-jacket",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Chamarra Deportiva Essentials Warm-up 3 Franjas Negro - Hombre",
+      "en": "Essentials 3-Stripes Warm-Up Track Jacket"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46088818424&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/chamarra-deportiva-essentials-warm-up-3-franjas/H46099.html",
+    "feedPrice": {
+      "amount": "999.00",
+      "currency": "USD"
+    },
+    "reference": "H46099",
+    "photo": {
+      "src": "/images/awin/adidas-essentials-warm-up-jacket.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-sl-72-rs-ig2132",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Tenis SL 72 RS Azul - Unisex",
+      "en": "SL 72 RS Shoes"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388186146&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/tenis-sl-72-rs/IG2132.html",
+    "feedPrice": {
+      "amount": "2299.00",
+      "currency": "USD"
+    },
+    "reference": "IG2132",
+    "photo": {
+      "src": "/images/awin/adidas-sl-72-rs-ig2132.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-organizador-jm7152",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Bolsa Organizadora Essentials Negro",
+      "en": "Essentials Organizer Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44728954585&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/bolsa-organizadora-essentials/JM7152.html",
+    "feedPrice": {
+      "amount": "449.00",
+      "currency": "USD"
+    },
+    "reference": "JM7152",
+    "photo": {
+      "src": "/images/awin/adidas-organizador-jm7152.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-adicolor-trefoil-tee",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Playera Trifolio Adicolor Blanco - Hombre",
+      "en": "Adicolor Trefoil Tee"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45301501483&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/playera-trifolio-adicolor/IB6940.html",
+    "feedPrice": {
+      "amount": "649.00",
+      "currency": "USD"
+    },
+    "reference": "IB6940",
+    "photo": {
+      "src": "/images/awin/adidas-adicolor-trefoil-tee.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-campus-00s-kh9772",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Tenis Campus 00s Gris One - Hombre",
+      "en": "Campus 00s Shoes"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388181384&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/tenis-campus-00s/KH9772.html",
+    "feedPrice": {
+      "amount": "2399.00",
+      "currency": "USD"
+    },
+    "reference": "KH9772",
+    "photo": {
+      "src": "/images/awin/adidas-campus-00s-kh9772.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-black-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila Negro",
+      "en": "Black Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45182076702&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila/KQ6384.html",
+    "feedPrice": {
+      "amount": "899.00",
+      "currency": "USD"
+    },
+    "reference": "KQ6384",
+    "photo": {
+      "src": "/images/awin/adidas-black-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-tiro-medium-duffel",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva Tiro Mediana Con Compartimento Inferior Negro",
+      "en": "Tiro Medium Duffel Bag with Bottom Compartment"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43311411291&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-tiro-mediana-con-compartimento-inferior/JY7943.html",
+    "feedPrice": {
+      "amount": "1199.00",
+      "currency": "USD"
+    },
+    "reference": "JY7943",
+    "photo": {
+      "src": "/images/awin/adidas-tiro-medium-duffel.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-adicolor-3-stripes-tee",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Playera Adicolor Classics 3 Franjas Semi Azul Burst - Hombre",
+      "en": "Adicolor Classics 3-Stripes Tee"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45015178132&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/playera-adicolor-classics-3-franjas/IM9392.html",
+    "feedPrice": {
+      "amount": "879.00",
+      "currency": "USD"
+    },
+    "reference": "IM9392",
+    "photo": {
+      "src": "/images/awin/adidas-adicolor-3-stripes-tee.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-handball-spezial",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Tenis Handball Spezial Collegiate Azul - Unisex",
+      "en": "Handball Spezial Shoes"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46795839121&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/tenis-handball-spezial/BD7633.html",
+    "feedPrice": {
+      "amount": "2499.00",
+      "currency": "USD"
+    },
+    "reference": "BD7633",
+    "photo": {
+      "src": "/images/awin/adidas-handball-spezial.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-y-3-waist-bag",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Cangurera Y-3 Negro",
+      "en": "Y-3 Waist Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=41648059896&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/cangurera-y-3/JW9946.html",
+    "feedPrice": {
+      "amount": "3599.00",
+      "currency": "USD"
+    },
+    "reference": "JW9946",
+    "photo": {
+      "src": "/images/awin/adidas-y-3-waist-bag.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-terrex-climawarm-fleece",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Chamarra Terrex Multi Climawarm de Tela Fleece Con Cierre Frontal Negro - Hombre",
+      "en": "Terrex Multi CLIMAWARM Full-Zip Fleece Jacket"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44903085172&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/chamarra-terrex-multi-climawarm-de-tela-fleece-con-cierre-frontal/KH4642.html",
+    "feedPrice": {
+      "amount": "1599.00",
+      "currency": "USD"
+    },
+    "reference": "KH4642",
+    "photo": {
+      "src": "/images/awin/adidas-terrex-climawarm-fleece.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-adilette-22",
+    "type": "shoes",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Sandalias Adilette 22 Light Marrón - Hombre",
+      "en": "Adilette 22 Slides"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43214369398&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/sandalias-adilette-22/HQ4670.html",
+    "feedPrice": {
+      "amount": "1299.00",
+      "currency": "USD"
+    },
+    "reference": "HQ4670",
+    "photo": {
+      "src": "/images/awin/adidas-adilette-22.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-4athlts-camper-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila 4athlts Camper Negro",
+      "en": "4ATHLTS Camper Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=38263329942&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila-4athlts-camper/IM5520.html",
+    "feedPrice": {
+      "amount": "1099.00",
+      "currency": "USD"
+    },
+    "reference": "IM5520",
+    "photo": {
+      "src": "/images/awin/adidas-4athlts-camper-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-originals-twistweave-pants",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Pantalones Originals Twistweave Night Indigo - Hombre",
+      "en": "Originals Twistweave Pants"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388178454&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/pantalones-originals-twistweave/JY5284.html",
+    "feedPrice": {
+      "amount": "2699.00",
+      "currency": "USD"
+    },
+    "reference": "JY5284",
+    "photo": {
+      "src": "/images/awin/adidas-originals-twistweave-pants.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-weekender-duffel",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva Weekender 3 Franjas Mediana Olive Strata",
+      "en": "3-Stripes Medium Weekender Duffel Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44650139962&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-weekender-3-franjas-mediana/KG9569.html",
+    "feedPrice": {
+      "amount": "999.00",
+      "currency": "USD"
+    },
+    "reference": "KG9569",
+    "photo": {
+      "src": "/images/awin/adidas-weekender-duffel.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-originals-pocket-polo",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Playera Polo Originals Con Bolsillo Clásico Negro - Hombre",
+      "en": "Originals Classic Pocket Polo"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388189192&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/playera-polo-originals-con-bolsillo-clasico/KS5738.html",
+    "feedPrice": {
+      "amount": "2199.00",
+      "currency": "USD"
+    },
+    "reference": "KS5738",
+    "photo": {
+      "src": "/images/awin/adidas-originals-pocket-polo.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-adicolor-waist-bag",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Cangurera Adicolor Negro",
+      "en": "Adicolor Waist Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=41359805139&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/cangurera-adicolor/JX0223.html",
+    "feedPrice": {
+      "amount": "629.00",
+      "currency": "USD"
+    },
+    "reference": "JX0223",
+    "photo": {
+      "src": "/images/awin/adidas-adicolor-waist-bag.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-premium-essentials-workwear-shorts",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Shorts Premium Essentials Workwear Holgados Stone Khaki - Hombre",
+      "en": "Premium Essentials Loose Workwear Shorts"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45721098392&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/shorts-premium-essentials-workwear-holgados/KD6567.html",
+    "feedPrice": {
+      "amount": "1499.00",
+      "currency": "USD"
+    },
+    "reference": "KD6567",
+    "photo": {
+      "src": "/images/awin/adidas-premium-essentials-workwear-shorts.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-30l-duffel-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva Mochila 30l Charcoal",
+      "en": "30 L Duffel Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43365535252&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-mochila-30l/KA1485.html",
+    "feedPrice": {
+      "amount": "3199.00",
+      "currency": "USD"
+    },
+    "reference": "KA1485",
+    "photo": {
+      "src": "/images/awin/adidas-30l-duffel-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-performance-3-stripes-polo",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Playera Polo Performance 3 Franjas Blanco - Hombre",
+      "en": "Performance 3-Stripes Polo"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43589138162&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/playera-polo-performance-3-franjas/KC5548.html",
+    "feedPrice": {
+      "amount": "1199.00",
+      "currency": "USD"
+    },
+    "reference": "KC5548",
+    "photo": {
+      "src": "/images/awin/adidas-performance-3-stripes-polo.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-golf-shoe-bag",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Bolsa Para Calzado Adidas Golf  Dual Indigo",
+      "en": "Golf Shoe Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45239582957&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/bolsa-para-calzado-adidas-golf-hombre/KH4179.html",
+    "feedPrice": {
+      "amount": "699.00",
+      "currency": "USD"
+    },
+    "reference": "KH4179",
+    "photo": {
+      "src": "/images/awin/adidas-golf-shoe-bag.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-packable-insulated-jacket",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Chamarra Aislante Essentials Plegable Dark Azul - Hombre",
+      "en": "Essentials Packable Insulated Jacket"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45852611209&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/chamarra-aislante-essentials-plegable/KS7699.html",
+    "feedPrice": {
+      "amount": "1999.00",
+      "currency": "USD"
+    },
+    "reference": "KS7699",
+    "photo": {
+      "src": "/images/awin/adidas-packable-insulated-jacket.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-running-belt",
+    "type": "accessories",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Cangurera Running Belt Negro",
+      "en": "Running Belt"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44787838475&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/cangurera-running-belt/IB2390.html",
+    "feedPrice": {
+      "amount": "599.00",
+      "currency": "USD"
+    },
+    "reference": "IB2390",
+    "photo": {
+      "src": "/images/awin/adidas-running-belt.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-tiro-26-training-jacket",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Chamarra de Entrenamiento Tiro 26 Essentials Negro - Hombre",
+      "en": "Tiro 26 Essentials Training Jacket"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44903085274&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/chamarra-de-entrenamiento-tiro-26-essentials/KH2980.html",
+    "feedPrice": {
+      "amount": "999.00",
+      "currency": "USD"
+    },
+    "reference": "KH2980",
+    "photo": {
+      "src": "/images/awin/adidas-tiro-26-training-jacket.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-adi365-2-in-1-shorts",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Shorts de Running Adi365 Essentials 2 en 1 Negro - Hombre",
+      "en": "Adi365 Essentials 2-in-1 Running Shorts"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45086032354&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/shorts-de-running-adi365-essentials-2-en-1/KA4331.html",
+    "feedPrice": {
+      "amount": "899.00",
+      "currency": "USD"
+    },
+    "reference": "KA4331",
+    "photo": {
+      "src": "/images/awin/adidas-adi365-2-in-1-shorts.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-small-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila Pequeña Negro",
+      "en": "Small Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45043978502&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila-pequena/KS6896.html",
+    "feedPrice": {
+      "amount": "599.00",
+      "currency": "USD"
+    },
+    "reference": "KS6896",
+    "photo": {
+      "src": "/images/awin/adidas-small-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-workout-essentials-woven-pants",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Pantalón Workout Essentials All-set 3-franjas Tejido Dark Azul - Hombre",
+      "en": "Workout Essentials All-Set 3-Stripes Woven Pants"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43476332710&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/pantalon-workout-essentials-all-set-3-franjas-tejido/KC8152.html",
+    "feedPrice": {
+      "amount": "1099.00",
+      "currency": "USD"
+    },
+    "reference": "KC8152",
+    "photo": {
+      "src": "/images/awin/adidas-workout-essentials-woven-pants.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-linear-medium-duffel",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva Linear Mediana Negro",
+      "en": "Linear Medium Duffel Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=40323254587&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-linear-mediana/JD9555.html",
+    "feedPrice": {
+      "amount": "849.00",
+      "currency": "USD"
+    },
+    "reference": "JD9555",
+    "photo": {
+      "src": "/images/awin/adidas-linear-medium-duffel.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-essentials-french-terry-sweatshirt",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Sudadera Essentials Big Logo French Terry Medium Gris Gris - Hombre",
+      "en": "Essentials Big Logo French Terry Sweatshirt"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=39716726959&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/sudadera-essentials-big-logo-french-terry/JE8952.html",
+    "feedPrice": {
+      "amount": "1099.00",
+      "currency": "USD"
+    },
+    "reference": "JE8952",
+    "photo": {
+      "src": "/images/awin/adidas-essentials-french-terry-sweatshirt.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-everyday-icons-backpack",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Mochila Everyday Icons String Stone Khaki",
+      "en": "Everyday Icons String Backpack"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45565449623&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/mochila-everyday-icons-string/KE0110.html",
+    "feedPrice": {
+      "amount": "799.00",
+      "currency": "USD"
+    },
+    "reference": "KE0110",
+    "photo": {
+      "src": "/images/awin/adidas-everyday-icons-backpack.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-essentials-fleece-hoodie",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Sudadera Con Gorro Essentials Tela Fleece Alumina - Hombre",
+      "en": "Essentials Fleece Hoodie"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44516225428&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/sudadera-con-gorro-essentials-tela-fleece/IZ4760.html",
+    "feedPrice": {
+      "amount": "1099.00",
+      "currency": "USD"
+    },
+    "reference": "IZ4760",
+    "photo": {
+      "src": "/images/awin/adidas-essentials-fleece-hoodie.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-training-defender-duffel",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva Training Defender Pequeña Wonder Sage",
+      "en": "Training Defender Small Duffel Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44723654895&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-training-defender-pequena/KE6243.html",
+    "feedPrice": {
+      "amount": "999.00",
+      "currency": "USD"
+    },
+    "reference": "KE6243",
+    "photo": {
+      "src": "/images/awin/adidas-training-defender-duffel.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-climacool-running-cap",
+    "type": "accessories",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Gorra DE Running Climacool DE 4 Paneles EN Malla Blanco",
+      "en": "CLIMACOOL Four-Panel Mesh Running Cap"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44760210488&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/gorra-de-running-climacool-de-4-paneles-en-malla/JZ0505.html",
+    "feedPrice": {
+      "amount": "569.00",
+      "currency": "USD"
+    },
+    "reference": "JZ0505",
+    "photo": {
+      "src": "/images/awin/adidas-climacool-running-cap.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-designed-for-training-tee",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Camiseta Designed 4 Training de 3 Franjas Legend Ivy Mel - Hombre",
+      "en": "Designed for Training 3-Stripes Tee"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=46388182416&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/camiseta-designed-4-training-de-3-franjas/KS6370.html",
+    "feedPrice": {
+      "amount": "1199.00",
+      "currency": "USD"
+    },
+    "reference": "KS6370",
+    "photo": {
+      "src": "/images/awin/adidas-designed-for-training-tee.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-wheeled-travel-bag",
+    "type": "bags",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Maleta Deportiva de Viaje Con Ruedas Grande Negro",
+      "en": "Large Wheeled Travel Bag"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=44935789639&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/maleta-deportiva-de-viaje-con-ruedas-grande/IB2679.html",
+    "feedPrice": {
+      "amount": "6099.00",
+      "currency": "USD"
+    },
+    "reference": "IB2679",
+    "photo": {
+      "src": "/images/awin/adidas-wheeled-travel-bag.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "adidas-long-sleeve-sun-shirt",
+    "type": "clothing",
+    "brand": "Adidas",
+    "store": "Adidas",
+    "name": {
+      "es": "adidas Camiseta de Sol Mangas Largas Dark Azul - Hombre",
+      "en": "Long-Sleeve Sun Shirt"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=43342758573&a=3132227&m=79918",
+    "destination": "https://www.adidas.mx/camiseta-de-sol-mangas-largas/KE6176.html",
+    "feedPrice": {
+      "amount": "999.00",
+      "currency": "USD"
+    },
+    "reference": "KE6176",
+    "photo": {
+      "src": "/images/awin/adidas-long-sleeve-sun-shirt.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-ray-ban-aviator-rb3025",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Ray-Ban RB3025 Aviator Polarized 004/58 Lentes de Sol Para Hombre Grises",
+      "en": "Ray-Ban RB3025 Aviator Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393429895&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Ray-Ban/Ray-Ban-RB3025-Aviator-Polarized-004-58-7017.html?feed=mx",
+    "feedPrice": {
+      "amount": "3670.00",
+      "currency": "MXN"
+    },
+    "reference": "7017",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-ray-ban-aviator-rb3025.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-ray-ban-wayfarer-rb2140",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Ray-Ban RB2140 Original Wayfarer Polarized 901/58 Lentes de Sol Para Hombre Negros",
+      "en": "Ray-Ban RB2140 Original Wayfarer Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393408059&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Ray-Ban/Ray-Ban-RB2140-Original-Wayfarer-Polarized-901-58-23712.html?feed=mx",
+    "feedPrice": {
+      "amount": "4587.00",
+      "currency": "MXN"
+    },
+    "reference": "23712",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-ray-ban-wayfarer-rb2140.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-oakley-holbrook-oo9102",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Oakley OO9102 HOLBROOK Polarized 9102H0 Lentes de Sol Para Hombre Negros",
+      "en": "Oakley OO9102 Holbrook Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393494914&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Oakley/Oakley-OO9102-HOLBROOK-Polarized-9102H0-439421.html?feed=mx",
+    "feedPrice": {
+      "amount": "3802.00",
+      "currency": "MXN"
+    },
+    "reference": "439421",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-oakley-holbrook-oo9102.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-oakley-frogskins-oo9013",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Oakley OO9013 FROGSKINS Polarized 9013M2 Lentes de Sol Para Hombre Verdes",
+      "en": "Oakley OO9013 Frogskins Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393494875&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Oakley/Oakley-OO9013-FROGSKINS-Polarized-9013M2-709122.html?feed=mx",
+    "feedPrice": {
+      "amount": "4226.00",
+      "currency": "MXN"
+    },
+    "reference": "709122",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-oakley-frogskins-oo9013.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-tom-ford-snowdon-ft0237",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Tom Ford FT0237 SNOWDON Polarized 01D Lentes de Sol Para Hombre Negros",
+      "en": "Tom Ford FT0237 Snowdon Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45396996539&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Tom-Ford/Tom-Ford-FT0237-SNOWDON-Polarized-01D-679843.html?feed=mx",
+    "feedPrice": {
+      "amount": "7427.00",
+      "currency": "MXN"
+    },
+    "reference": "679843",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-tom-ford-snowdon-ft0237.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-tom-ford-andrea-ft0539",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Tom Ford FT0539 ANDREA-02 52F Lentes de Sol Para Hombre Tortoiseshell",
+      "en": "Tom Ford FT0539 Andrea-02 Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393422379&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Tom-Ford/Tom-Ford-FT0539-ANDREA-02-52F-340476.html?feed=mx",
+    "feedPrice": {
+      "amount": "6536.00",
+      "currency": "MXN"
+    },
+    "reference": "340476",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-tom-ford-andrea-ft0539.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-prada-pr-b54s",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Prada PR B54S 1BC30P Lentes de Sol Para Hombre Silver",
+      "en": "Prada PR B54S Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393491927&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Prada/Prada-PR-B54S-1BC30P-726040.html?feed=mx",
+    "feedPrice": {
+      "amount": "7415.00",
+      "currency": "MXN"
+    },
+    "reference": "726040",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-prada-pr-b54s.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  },
+  {
+    "slug": "smartbuyglasses-prada-pr-c09s",
+    "type": "eyewear",
+    "brand": "SmartBuyGlasses",
+    "store": "LentesWorld México",
+    "name": {
+      "es": "Prada PR C09S Polarized 17N03R Lentes de Sol Para Hombre Tortoiseshell",
+      "en": "Prada PR C09S Polarized Sunglasses"
+    },
+    "url": "https://www.awin1.com/pclick.php?p=45393409025&a=3132227&m=128565",
+    "destination": "https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Prada/Prada-PR-C09S-Polarized-17N03R-755221.html?feed=mx",
+    "feedPrice": {
+      "amount": "9922.00",
+      "currency": "MXN"
+    },
+    "reference": "755221",
+    "photo": {
+      "src": "/images/awin/smartbuyglasses-prada-pr-c09s.jpg",
+      "width": 800,
+      "height": 400
+    },
+    "imageField": "merchant_image_url"
+  }
+]

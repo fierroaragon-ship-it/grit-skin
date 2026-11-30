@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { categories, products, availableNeeds, filterProducts, resolvePage, externalUrl, host } from '../src/data/catalog.js';
+import { categories, products, publicProducts, availableNeeds, filterProducts, resolvePage, externalUrl, host } from '../src/data/catalog.js';
 const sample = [{ slug: 'test', category: 'skin-care', name: { es: 'Cuidado básico', en: 'Basic care' }, description: { es: 'Descripción de prueba', en: 'Test description' }, store: 'Test store', features: { es: ['Práctico'], en: ['Practical'] } }];
 test('all independent routes resolve, including trailing slash and unavailable products', () => {
   assert.equal(resolvePage('/').type, 'home');
@@ -47,7 +47,18 @@ test('need shortcuts require supporting products and are scoped by category', ()
 });
 
 test('expanded catalog has distinct products and preserves official destinations', () => {
-  assert.ok(products.length >= 30 && products.length <= 40);
+  const imported = publicProducts.filter(product => product.feedPrice);
+  assert.equal(imported.length, 50);
+  assert.equal(imported.filter(product => product.type === 'eyewear').length, 8);
+  assert.equal(new Set(imported.map(product => product.url)).size, imported.length);
+  assert.equal(new Set(imported.map(product => product.photos[0].src)).size, imported.length);
+  for (const product of imported) {
+    assert.match(product.photos[0].src, /^\/images\/awin\/.+\.jpg$/);
+    assert.equal(product.feedPrice.currency, product.type === 'eyewear' ? 'MXN' : 'USD');
+    assert.match(product.feedPrice.amount, /^\d+(?:\.\d+)?$/);
+    assert.doesNotMatch(product.name.es, /\b(?:guess|mujer|niñ[oa]s?)\b/i);
+  }
+  assert.ok(publicProducts.some(product => product.slug === 'dermforce-face-cream'));
   assert.equal(new Set(products.map(product => product.slug)).size, products.length);
   const listings = products.filter(product => product.destination);
   assert.equal(new Set(listings.map(product => product.destination)).size, listings.length);
@@ -58,13 +69,20 @@ test('expanded catalog has distinct products and preserves official destinations
     assert.equal(url.protocol, 'https:');
     if (product.sponsored) {
       assert.equal(url.hostname, 'www.awin1.com');
-      assert.equal(url.searchParams.get('ued'), product.destination);
+      if (product.feedPrice) {
+        assert.equal(url.pathname, '/pclick.php');
+        assert.equal(url.searchParams.get('a'), '3132227');
+        assert.ok(url.searchParams.get('p'));
+      } else {
+        assert.equal(url.searchParams.get('ued'), product.destination);
+      }
     } else {
       assert.equal(url.href, product.destination);
     }
     assert.equal(product.price, undefined);
     assert.equal(product.availability, undefined);
   }
-  assert.equal(filterProducts(products, { query: 'calzado' }).length, 6);
-  assert.equal(filterProducts(products, { query: 'footwear' }, 'en').length, 6);
+  for (const [query, lang] of [['calzado', 'es'], ['footwear', 'en']]) {
+    assert.ok(filterProducts(publicProducts, { query }, lang).some(product => product.type === 'shoes'));
+  }
 });

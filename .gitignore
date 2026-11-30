@@ -15,3 +15,8 @@ dist/
 # Paquetes de entrada duplicados; recursos definitivos en public/images/
 /hamburgueso-4-poses/
 /Eight Friends in a Warm Workshop.png
+
+# Descargas originales de Awin
+datafeed_*.zip
+datafeed_*.csv
+datafeed_*.csv.gz

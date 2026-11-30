@@ -1,5 +1,6 @@
 import { accessoryProducts } from './accessoryProducts.js';
 import { commercialProducts } from './commercialProducts.js';
+import { mergeAwinCatalog } from './awinCatalog.js';
 
 export const categories = [
   { id: 'skin-care', name: 'Skin Care', number: '01', image: '/images/categories/skin-care.png', imageWidth: 1451, imageHeight: 1084, imageAlt: { es: 'Envases sin marca para ilustrar el cuidado facial', en: 'Unbranded containers illustrating facial care' }, description: { es: 'El cuidado diario empieza por tu piel.', en: 'Everyday care starts with your skin.' } },
@@ -10,7 +11,7 @@ export const categories = [
 
 // Solo productos confirmados. Consulta CATALOGO.md antes de añadir entradas.
 // Primera ficha: publicación solicitada por el usuario; procedencia en dermforce-source.md.
-export const products = [
+export const products = mergeAwinCatalog([
   {
     "slug": "dermforce-face-cream",
     "brand": "Terez & Honor",
@@ -230,7 +231,7 @@ export const products = [
   },
   ...accessoryProducts,
   ...commercialProducts
-];
+]);
 // Only listings with a verified photo stored in the project can be published.
 export const publicProducts = products.filter(product => product.photos[0]?.src.startsWith('/images/'));
 

@@ -40,15 +40,17 @@ test('accessory details separate photos, editorial and transparent host', async 
     const { default: App } = await server.ssrLoadModule('/src/App.jsx');
     for (const lang of ['es', 'en']) {
       globalThis.localStorage = { getItem: () => lang };
-      for (const product of accessoryProducts.filter(product => publicProducts.includes(product))) {
+      for (const product of accessoryProducts.filter(product => publicProducts.some(listing => listing.slug === product.slug))) {
         globalThis.location = { pathname: `/producto/${product.slug}`, search: '' };
         const html = renderToStaticMarkup(React.createElement(App));
         const feature = html.match(/<article class="dermforce-feature"[\s\S]*?<\/article>/)[0];
         const photo = feature.match(/<a class="dermforce-photo-frame"[\s\S]*?<\/a>/)[0];
-        assert.ok(photo.includes(product.photos[0].src));
-        assert.ok(photo.includes('width="500" height="500"'));
+        const current = publicProducts.find(listing => listing.slug === product.slug);
+        const asset = current.photos[0];
+        assert.ok(photo.includes(asset.src));
+        assert.ok(photo.includes(`width="${asset.width}" height="${asset.height}"`));
         assert.ok(!photo.includes('hamburgueso'));
-        const href = `href="${product.url.replaceAll('&', '&amp;')}" target="_blank" rel="sponsored noopener noreferrer"`;
+        const href = `href="${current.url.replaceAll('&', '&amp;')}" target="_blank" rel="sponsored noopener noreferrer"`;
         assert.equal(feature.split(href).length - 1, 2);
         const presenter = feature.match(/<figure class="dermforce-host">[\s\S]*?<\/figure>/)?.[0];
         assert.ok(presenter, product.slug);

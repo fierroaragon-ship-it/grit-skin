@@ -66,13 +66,9 @@ test('compact listings, distinct category guides and internal destinations in bo
           }
           continue;
         }
-        if (product.photos.length) {
-          assert.ok(detail.includes('class="dermforce-feature"'));
-          assert.ok(detail.includes('class="product-editorial"'));
-        } else {
-          assert.ok(detail.includes('class="dermforce-feature text-product-feature"'));
-          assert.ok(!detail.includes('class="dermforce-photo-frame"'));
-        }
+        assert.ok(detail.includes('class="dermforce-feature"'));
+        assert.ok(detail.includes(product.photos[0].src));
+        assert.equal(detail.includes('class="product-editorial"'), Boolean(product.editorial));
         assert.ok(detail.includes(product.presenter || '/images/hamburgueso/hamburgueso-presentando.png'));
       }
       for (const [path, html] of pages) {

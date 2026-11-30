@@ -31,6 +31,9 @@ test('compact listings, distinct category guides and internal destinations in bo
       const home = pages.get('/');
       assert.match(home, /grit-hero-ten-men-workshop\.png[\s\S]+?<\/section><section id="marcas-afiliadas"/);
       assert.ok(home.includes('id="travel-title"'));
+      assert.ok(home.includes('src="/images/travik-logo.png" alt="Travik"'));
+      assert.ok(home.includes('src="/images/hamburgueso/hamburgueso-motocicleta.png"'));
+      assert.ok(home.includes(lang === 'es' ? 'Hamburgueso en su motocicleta' : 'Hamburgueso on his motorcycle'));
       assert.ok(home.includes('https://simbye.com/'));
       assert.ok(home.includes('https://www.xcaret.com/'));
       assert.ok(home.includes('https://www.temptationresorts.com/'));

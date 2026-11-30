@@ -17,7 +17,7 @@ test('pages render in both languages with real images, working destinations and 
         const html = renderToStaticMarkup(React.createElement(App));
         assert.ok(html.includes('Grit Skin'));
         const expectedPose = { '/': 'saludando', '/tienda': 'senalando-derecha', '/rutinas-y-guias': 'explicando', '/hamburgueso': 'presentando' }[pathname];
-        const hostImages = [...html.matchAll(/<img[^>]+src="(\/images\/hamburgueso\/[^"]+)"/g)];
+        const hostImages = [...html.matchAll(/<img[^>]+src="(\/images\/hamburgueso\/(?!hamburgueso-motocicleta\.png)[^"]+)"/g)];
         const pageProducts = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(pathname));
         const hasProduct = pageProducts.length > 0;
         assert.equal(hostImages.length, (expectedPose ? 1 : 0), 'existing host plus product presenter');

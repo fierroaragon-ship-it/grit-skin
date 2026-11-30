@@ -232,6 +232,25 @@ function HostPose({ pose }) {
 function Welcome({ lang }) {
   return <aside className="host-welcome"><HostPose pose="welcome" /><div className="welcome-copy"><span className="welcome-label">HAMBURGUESO</span><p>{lang === 'es' ? 'La cara de lunes no tiene que durar toda la semana' : 'Your Monday face doesn’t have to last all week'}</p><Link href="/hamburgueso" className="text-link">{lang === 'es' ? 'Un consejo y seguimos' : 'A quick tip before you go'} <span aria-hidden="true">→</span></Link></div></aside>;
 }
+function HamburguesoRide({ lang }) {
+  const track = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setInView(true);
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(track.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={track} className={inView && loaded ? 'hamburgueso-ride is-riding' : 'hamburgueso-ride'}>
+    <img src="/images/hamburgueso/hamburgueso-motocicleta.png" alt={lang === 'es' ? 'Hamburgueso en su motocicleta' : 'Hamburgueso on his motorcycle'} width="1312" height="1199" decoding="async" onLoad={() => setLoaded(true)} />
+  </div>;
+}
 const categoryHostNotes = {
   'skin-care': { es: 'Tu piel ya trabaja contigo todo el día. Dale un poco de atención; no hace falta convertir el baño en laboratorio.', en: 'Your skin works with you all day. Give it a little attention; your bathroom doesn’t need to become a laboratory.' },
   grooming: { es: 'Barba, cabello y detalles: a tu manera. El espejo puede esperar cinco minutos; las prisas no peinan.', en: 'Beard, hair and the details: your way. The mirror can wait five minutes; rushing never fixed a hairstyle.' },
@@ -297,7 +316,7 @@ export default function App() {
   useEffect(() => { document.title = `${page.category?.name || (page.type === 'shop' ? t.shop : page.type === 'about' ? t.aboutPage : page.type === 'guides' ? t.guides : page.type === 'host' ? 'Hamburgueso' : product?.name[lang] || t.home)} | Gritskin`; }, [path, lang, product]);
   return <><a className="skip-link" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a><div className="announcement">{lang === 'es' ? 'Cuidado personal. Esenciales. Buenas decisiones.' : 'Personal care. Essentials. Thoughtful choices.'}</div><Header lang={lang} setLang={setLang} page={page} path={path} t={t} />
     <main id="contenido">
-      {page.type === 'home' && <><HomeHero lang={lang} t={t} /><AffiliateRibbon lang={lang} /><Catalog t={t} lang={lang} home /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><MotionRibbons lang={lang} /><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
+      {page.type === 'home' && <><HomeHero lang={lang} t={t} /><AffiliateRibbon lang={lang} /><HamburguesoRide lang={lang} /><Catalog t={t} lang={lang} home /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><MotionRibbons lang={lang} /><HomePartners lang={lang} search={search} /><Welcome lang={lang} /></>}
       {page.type === 'shop' && <><section className="section shop-intro"><HostPose pose="shop" /><div><p className="kicker">{t.selection}</p><h1>{t.shop}</h1><p>{lang === 'es' ? 'Encuentra lo que va contigo. Explora a tu ritmo y elige con información.' : 'Find what fits your life. Explore at your pace and make informed choices.'}</p><a className="text-link" href="#catalogo">{t.catalog} ↓</a></div></section><Catalog t={t} lang={lang} search={search} /><EbookFeature lang={lang} shop /><TravelOffers lang={lang} /><TemuBenefits lang={lang} /><StyleAccessories lang={lang} search={search} /></>}
       {page.type === 'category' && <><div className={`page-intro section ${page.category.id === 'skin-care' ? 'category-intro-preview' : ''}`}><Link className="text-link" href="/">{t.home} /</Link><p className="kicker">GRIT SKIN · {page.category.number}</p><h1>{page.category.name}</h1><p>{page.category.description[lang]}</p><Photo className="category-page-cover" src={page.category.image} alt={page.category.imageAlt[lang]} width={page.category.imageWidth} height={page.category.imageHeight} loading="lazy" /><CategoryHost lang={lang} category={page.category} /></div>{publicProducts.some(product => product.category === page.category.id) && <Catalog t={t} lang={lang} category={page.category} search={search} />}{categoryGuides[page.category.id] && <CategoryGuide category={page.category} lang={lang} />}</>}
       {page.type === 'about' && <About lang={lang} t={t} />}

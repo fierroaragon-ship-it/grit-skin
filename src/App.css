@@ -605,7 +605,16 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
   padding: 0 16px;
   list-style: none;
 }
-.affiliate-ribbon-track li { flex-shrink: 0; white-space: nowrap; font-size: 14px; }
+.affiliate-ribbon-track li {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 84px;
+  min-height: 38px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
 .affiliate-ribbon-track img { display: block; width: 84px; height: 38px; object-fit: contain; }
 .affiliate-ribbon-track.is-paused, .affiliate-ribbon:hover .affiliate-ribbon-track { animation-play-state: paused; }
 .affiliate-ribbon button {
@@ -622,5 +631,26 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
   .affiliate-ribbon-track [aria-hidden], .affiliate-ribbon button { display: none; }
 }
 .travel-offers ul { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 0; list-style: none; }
+.travel-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.travel-heading h2 { margin: 0; }
+.travel-heading img { width: 100px; height: 62px; object-fit: contain; }
+.hamburgueso-ride {
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  container-type: inline-size;
+  padding-inline: var(--gutter);
+  background: var(--detail-cream);
+  border-bottom: 1px solid var(--champagne-button);
+}
+.hamburgueso-ride img { justify-self: end; width: clamp(112px, 21vw, 200px); height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .hamburgueso-ride.is-riding img { animation: hamburgueso-ride 3.6s ease-out; }
+}
+@keyframes hamburgueso-ride {
+  0% { transform: translateX(calc(100% - 100cqw)); }
+  82% { transform: translateX(-8px) rotate(-2deg); }
+  100% { transform: translateX(0); }
+}
 .text-product-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "presenter"; }
 .text-product-feature .dermforce-copy { max-width: 720px; }

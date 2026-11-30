@@ -43,7 +43,10 @@ const travel = [
 
 export function TravelOffers({ lang }) {
   return <section className="section travel-offers" aria-labelledby="travel-title">
-    <h2 id="travel-title">{lang === 'es' ? 'Conectividad y viajes' : 'Connectivity and travel'}</h2>
+    <div className="travel-heading">
+      <h2 id="travel-title">{lang === 'es' ? 'Conectividad y viajes' : 'Connectivity and travel'}</h2>
+      <img src="/images/travik-logo.png" alt="Travik" width="723" height="584" loading="lazy" />
+    </div>
     <ul>{travel.map(item => <li key={item.name.en}>
       <a className="text-link" href={item.url[lang]} target="_blank" rel="noopener noreferrer">{item.name[lang]} <span aria-hidden="true">↗</span></a>
     </li>)}</ul>

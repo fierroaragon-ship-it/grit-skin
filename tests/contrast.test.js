@@ -25,6 +25,9 @@ test('field outlines contrast against white', () => {
   assert.ok(contrast('#837769', color('ivory')) >= 3);
 });
 
-test('white hero text contrasts with the local 70 percent black scrim even over white pixels', () => {
-  assert.ok(contrast('#FFFFFF', '#4D4D4D') >= 4.5);
+test('hero subtitle and description meet WCAG AA on graphite', () => {
+  assert.match(css, /--champagne:\s*var\(--mustard\)/);
+  for (const foreground of ['mustard', 'detail-cream']) {
+    assert.ok(contrast(color(foreground), color('graphite')) >= 4.5);
+  }
 });

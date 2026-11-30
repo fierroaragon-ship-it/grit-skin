@@ -36,8 +36,12 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.ok(home.includes('https://www.temptationresorts.com/'));
       assert.equal((home.match(/class="product-grid"/g) || []).length, 1);
       assert.ok(home.includes('href="#catalogo" class="button primary"'));
-      assert.ok(home.includes(lang === 'es' ? 'Explorar productos' : 'Explore products'));
-      assert.ok(home.includes('href="/tienda" class="button hero-secondary"'));
+      const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+      assert.match(hero, /<h1 id="hero-title">GRIT SKIN MEN<\/h1>/);
+      assert.ok(hero.includes('SKINCARE · GROOMING · LIFESTYLE'));
+      assert.ok(hero.includes(lang === 'es' ? 'Cuidado personal masculino. Estilo sin concesiones.' : 'Men’s personal care. Style without compromise.'));
+      assert.ok(hero.includes(lang === 'es' ? 'Explorar colección' : 'Explore collection'));
+      assert.equal((hero.match(/<a\s/g) || []).length, 1);
       assert.ok(home.indexOf('id="cuidado-360"') > home.lastIndexOf('class="product-card"'));
       assert.ok(home.indexOf('id="marcas-inicio"') > home.indexOf('id="cuidado-360"'));
       const shop = pages.get('/tienda');

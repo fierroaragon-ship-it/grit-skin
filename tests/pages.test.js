@@ -90,7 +90,7 @@ test('pages render in both languages with real images, working destinations and 
           assert.match(community, /src="\/images\/grit-hero-ten-men-workshop\.webp" width="2100" height="749"/);
           assert.ok(!html.includes('class="hero-retouch"'));
           assert.ok(existsSync('public/images/grit-hero-ten-men-workshop.png'));
-          assert.ok(html.includes('src="/images/grit-logo.png"'));
+          assert.match(html, /class="brand"[^>]*><img src="\/images\/grit-logo-white\.png"/);
         }
         if (pathname === '/hamburgueso') assert.ok(html.includes(lang === 'es' ? 'Hamburgueso pa’ los compas.' : 'Hamburgueso, for the amigos.'));
         assert.ok(html.includes(lang === 'es' ? 'enlaces de afiliados' : 'affiliate links'));

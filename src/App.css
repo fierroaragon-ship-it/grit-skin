@@ -105,7 +105,7 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
 .product-card-photo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .product-card-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 2vw, 22px); }
 .product-card .kicker { margin-bottom: 8px; font-size: 11px; color: var(--muted); }
-.product-card h3 { margin-bottom: 8px; font-family: Georgia, serif; font-size: clamp(19px, 2vw, 26px); line-height: 1.15; overflow-wrap: anywhere; }
+.product-card h3 { margin-bottom: 8px; font-family: inherit; font-weight: 800; font-size: clamp(19px, 2vw, 26px); line-height: 1.15; overflow-wrap: anywhere; }
 .product-card-model, .product-card-description { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .product-card-model { margin-bottom: 8px; }
 .product-card-description { margin-bottom: 18px; }
@@ -504,11 +504,9 @@ select:disabled { color: var(--muted); opacity: 1; border-color: var(--stone); }
   .shop-catalog .product-grid:not(.product-grid-single) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
-.home-catalog .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-catalog .product-card-actions { padding-top: 10px; }
 
 @media (max-width: 850px) {
-  .home-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
 .affiliate-ribbon {
@@ -570,7 +568,7 @@ html { scroll-padding-top: 82px; }
 .announcement { padding-block: 6px; background: var(--detail-cream); }
 .header { min-height: 66px; padding-block: 4px; }
 .brand { width: 72px; }
-.brand img { width: 100%; aspect-ratio: 586 / 450; }
+.brand img { width: 100%; aspect-ratio: 1431 / 1099; }
 .face-hero h1, .home-catalog h2, .home-style h2, .host-welcome h2, .grit-community h2, .travel-offers h2 {
   font-family: var(--display);
   font-weight: 900;
@@ -584,19 +582,23 @@ html { scroll-padding-top: 82px; }
   gap: clamp(24px, 5vw, 80px);
   overflow: hidden;
   padding: clamp(34px, 7vw, 98px) var(--gutter);
-  background: radial-gradient(ellipse at 76% 45%, #ffd9e6, transparent 54%), var(--grit-pink);
+  background: #f5a3aa;
 }
 .face-hero h1 { font-size: clamp(50px, 7vw, 122px); line-height: .89; margin: 0 0 22px; text-wrap: initial; }
-.face-hero h1 span { display: block; }
-.face-hero-copy p { max-width: 38ch; margin-bottom: 22px; line-height: 1.5; }
-.face-hero .button, .home-catalog .button, .travel-card .button, .host-welcome .button { border-radius: 6px; border-color: transparent; }
+.face-hero h1 span { display: block; color: #111; }
+.face-hero h1 span:nth-child(2) { color: #fff; text-shadow: 0 2px 2px #541c2755; }
+.face-hero-copy p { max-width: 38ch; margin-bottom: 22px; font-weight: 700; line-height: 1.5; }
+.face-hero .button { border: 0; border-radius: 999px; background: #111; font-weight: 700; }
+.home-catalog .button, .travel-card .button, .host-welcome .button { border-radius: 6px; border-color: transparent; }
 .face-hero .primary:hover, .home-catalog .primary:hover, .travel-card .primary:hover { background: var(--ivory); color: var(--ink); }
-.face-hero-products { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; padding-block: 10px 22px; }
-.face-hero-products a { grid-row: 1; display: block; position: relative; }
-.face-hero-products a:nth-child(1) { grid-column: 1 / 7; transform: translateY(-18%) rotate(-7deg); }
-.face-hero-products a:nth-child(2) { grid-column: 8 / 13; transform: translateY(-12%) rotate(8deg); }
-.face-hero-products a:nth-child(3) { grid-column: 4 / 11; z-index: 1; }
-.face-hero-products img { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 18px 30px #49182d32; }
+.face-hero-products { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.28; }
+.face-hero-products::before { content: ''; position: absolute; inset: 4% 5% 0; z-index: -2; border-radius: 49% 49% 6% 6% / 49% 49% 6% 6%; background: #fff0d9; }
+.face-hero-products::after { content: ''; position: absolute; inset: auto 7% 1% 5%; z-index: -1; height: 10%; border-radius: 50%; background: #8d45583b; filter: blur(12px); pointer-events: none; }
+.face-product { position: absolute; bottom: 6%; display: block; }
+.face-product svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(3px 9px 7px #48213a44); }
+.face-product-patches { left: 4%; width: 28%; z-index: 1; }
+.face-product-cream { left: 50%; width: 19%; transform: translateX(-50%); z-index: 2; }
+.face-product-kit { right: 1%; width: 39%; }
 .home-catalog, .home-style, .grit-community, .travel-offers { padding-block: clamp(42px, 7vw, 92px); }
 .home-catalog { background: var(--grit-pale); }
 .home-catalog .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -697,7 +699,6 @@ html { scroll-padding-top: 82px; }
   .face-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .face-hero h1 { font-size: clamp(54px, 12vw, 90px); }
   .face-hero-products { max-width: 560px; margin-inline: auto; }
-  .home-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 540px) {
   .home-catalog .product-grid, .travel-grid { grid-template-columns: 1fr; }

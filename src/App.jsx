@@ -42,7 +42,7 @@ function Header({ lang, setLang, page, path, t }) {
   return <header ref={headerRef} className="header" onKeyDown={escape} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   }}>
-    <Link href="/" className="brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo.png" alt="Grit Skin" width="586" height="450" /></Link>
+    <Link href="/" className="brand" aria-label={lang === 'es' ? 'Gritskin · Inicio' : 'Gritskin · Home'}><img src="/images/grit-logo-white.png" alt="Grit Skin" width="1431" height="1099" /></Link>
     <button ref={menuButton} className="menu-button" aria-expanded={menu} aria-controls="main-nav" aria-label={menu ? t.close : t.menu} onClick={() => setMenu(open => !open)}>{menu ? '✕' : '☰'}</button>
     <nav id="main-nav" className={menu ? 'nav open' : 'nav'} aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'} onClick={event => {
       if (event.target.closest('a')) setMenu(false);
@@ -292,18 +292,34 @@ function Host({ t }) {
   const spanish = t.home === 'Inicio';
   return <section className="host-section section host-full"><div className="host-portrait"><Photo src={host.image} alt={spanish ? 'Hamburgueso presentando' : 'Hamburgueso presenting'} width="1122" height="1402" decoding="async" /></div><div className="host-copy"><p className="kicker">{t.hostLabel}</p><h1>{spanish ? 'Hamburgueso pa’ los compas.' : 'Hamburgueso, for the amigos.'}</h1><p>{spanish ? 'Las piernas venían en tamaño de muestra. El buen cotorreo viene de familia.' : 'The legs came in sample size. The good banter runs in the family.'}</p><p>{spanish ? 'Pásale, que aquí vamos a hablar de cuidarnos, encontrar cosas que sí sirvan y comprar con tantito criterio. Que todos tenemos por ahí una compra que mejor ni presumimos.' : 'Come on in. Let’s talk about taking care of ourselves, finding things that actually help and shopping with a little good sense. We all have a purchase we’d rather not brag about.'}</p><Link href="/rutinas-y-guias" className="button primary">{spanish ? 'Órale, ¿por dónde empezamos? →' : 'Alright, where do we start? →'}</Link></div></section>;
 }
+// The masks follow the photographed silhouettes on a 300 × 400 coordinate grid.
+const heroProducts = [
+  { slug: 'caffeine-hyaluronic-acid-eye-gel-patch', position: 'patches', viewBox: '71 75 167 250',
+    outline: 'M155 77.5a80 80 0 1 1 0 160a80 80 0 1 1 0-160M74 242Q74 237 91 237.5H223Q236 238 236 242V317Q236 323 227 323H83Q74 323 74 317Z' },
+  { slug: 'dermforce-face-cream', position: 'cream', viewBox: '110 64 75 280',
+    outline: 'M112 71C112 64 182.5 64 182.5 71L183.5 336C179 345 116 345 111.5 337Z' },
+  { slug: 'grooming-essentials-pack', position: 'kit', viewBox: '18 63 264 253',
+    outline: 'M74 66H225V99Q245 98 247.5 102V311Q247 314 241 314H222Q220 314 220 312H135Q134 314 129 314H24Q20 314 20 311V257Q20 252 29 252H74Z M252 236H263V173Q258 169 260 145L261.5 129Q267 130 270 145Q275 150 271 176L270 236H280V311Q280 314 277 314H255Q252 314 252 311Z' }
+];
+
 function HomeHero({ lang }) {
   const spanish = lang === 'es';
-  const photos = publicProducts.filter(product => product.category === 'skin-care');
   return <section className="face-hero" aria-labelledby="hero-title">
     <div className="face-hero-copy">
       <h1 id="hero-title">{(spanish ? ['TU CARA', 'TAMBIÉN', 'CUENTA.'] : ['YOUR FACE', 'MATTERS', 'TOO.']).map(line => <span key={line}>{line}</span>)}</h1>
       <p>{spanish ? 'Esenciales bien elegidos para hombres que prefieren calidad, no ruido.' : 'Well-chosen essentials for men who prefer quality over noise.'}</p>
       <a href="#catalogo" className="button primary">{spanish ? 'Ver cuidado facial' : 'Shop facial care'} <span aria-hidden="true">↓</span></a>
     </div>
-    <div className="face-hero-products">{photos.map(product => {
-      const photo = product.photos[0];
-      return <Link key={product.slug} href={`/producto/${product.slug}`}><img src={photo.src} alt={product.name[lang]} width={photo.width} height={photo.height} /></Link>;
+    <div className="face-hero-products">{heroProducts.map(({ slug, position, viewBox, outline }) => {
+      const product = publicProducts.find(item => item.slug === slug);
+      if (!product) return null;
+      const mask = `hero-cutout-${position}`;
+      return <Link key={slug} className={`face-product face-product-${position}`} href={`/producto/${slug}`} aria-label={product.name[lang]}>
+        <svg viewBox={viewBox} aria-hidden="true" focusable="false">
+          <defs><clipPath id={mask}><path d={outline} /></clipPath></defs>
+          <image href={product.photos[0].src} width="300" height="400" preserveAspectRatio="none" clipPath={`url(#${mask})`} />
+        </svg>
+      </Link>;
     })}</div>
   </section>;
 }

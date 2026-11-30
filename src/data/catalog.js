@@ -231,6 +231,9 @@ export const products = [
   ...accessoryProducts,
   ...commercialProducts
 ];
+// Only listings with a verified photo stored in the project can be published.
+export const publicProducts = products.filter(product => product.photos[0]?.src.startsWith('/images/'));
+
 export const host = {
   name: 'Hamburgueso',
   image: '/images/hamburgueso/hamburgueso-presentando.png',

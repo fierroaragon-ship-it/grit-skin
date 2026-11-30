@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { accessoryProducts } from '../src/data/accessoryProducts.js';
-import { products, filterProducts } from '../src/data/catalog.js';
+import { products, publicProducts, filterProducts } from '../src/data/catalog.js';
 
 const expected = [
   ['NH1112FG', 'mens-essentials', '32585', 'https://www.lacoste.com/mx/lacoste/hombre/marroquineria/carteras-y-tarjeteros/NH1112FG.html?color=000&size=00&utm_source=chatgpt.com'],
@@ -40,7 +40,7 @@ test('accessory details separate photos, editorial and transparent host', async 
     const { default: App } = await server.ssrLoadModule('/src/App.jsx');
     for (const lang of ['es', 'en']) {
       globalThis.localStorage = { getItem: () => lang };
-      for (const product of accessoryProducts) {
+      for (const product of accessoryProducts.filter(product => publicProducts.includes(product))) {
         globalThis.location = { pathname: `/producto/${product.slug}`, search: '' };
         const html = renderToStaticMarkup(React.createElement(App));
         const feature = html.match(/<article class="dermforce-feature"[\s\S]*?<\/article>/)[0];

@@ -193,3 +193,37 @@ oficial.
 La cinta debajo del hero usa el creativo Adidas 3716681 de Awin y el recurso
 oficial de Temu ya presente en el proyecto. Quedan pendientes las versiones
 autorizadas para la cinta de las demás marcas afiliadas.
+
+## Fotografías comerciales pendientes
+
+El catálogo público muestra las cinco fichas que cuentan con una fotografía local. La cuadrícula, los filtros y las rutas directas aplican la misma condición. Las demás fichas conservan sus datos y destinos comerciales para su reactivación.
+
+Se consultaron los catálogos oficiales y las fichas de los programas de Awin. El acceso público a una foto no acredita autorización para copiarla, convertirla y publicarla. No se encontró un recurso de Awin disponible para este proyecto ni autorización específica para las 22 fichas nuevas. [Política de imágenes de Awin](https://success.awin.com/s/article/Can-I-use-any-images-from-the-advertiser-s-website?language=en_US).
+
+| Marca | Referencia oficial | Motivo de ocultación |
+| --- | --- | --- |
+| Adidas | [Samba OG Shoes](https://www.adidas.mx/tenis-samba-og/B75806.html) | Falta una foto autorizada para republicación. |
+| Lacoste | [Men’s Original L.12.12 Classic Fit Polo](https://www.lacoste.com/mx/lacoste/hombre/ropa/polos/L1212-20.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Revitalizing Scalp Serum](https://terezandhonor.com/products/revitalizing-scalp-serum) | Falta una foto autorizada para republicación. |
+| SmartBuyGlasses | [Tommy Hilfiger TH 1794/S Sunglasses](https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Tommy-Hilfiger/Tommy-Hilfiger-TH-1794-S-807-IR-548582.html) | Falta una foto autorizada para republicación. |
+| Adidas | [Superstar Shoes](https://www.adidas.mx/tenis-superstar/JI0079.html) | Falta una foto autorizada para republicación. |
+| Lacoste | [Men’s Tennis Print Fleece Sweatshirt](https://www.lacoste.com/mx/SH9691-20.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Caffeine 8% Gua Sha Eye Cream](https://terezandhonor.com/products/caffeine-8-gua-sha-eye-cream) | Falta una foto autorizada para republicación. |
+| SmartBuyGlasses | [Carrera 5003 Sunglasses](https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Carrera/Carrera-5003-DDL-JJ-183926.html) | Falta una foto autorizada para republicación. |
+| Adidas | [Gazelle Indoor Shoes](https://www.adidas.mx/tenis-gazelle-indoor/KH9705.html) | Falta una foto autorizada para republicación. |
+| Lacoste | [Men’s Neocroc Printed Logo Backpack](https://www.lacoste.com/mx/lacoste/hombre/marroquineria/bolsos%2C-mochilas-y-crossbodys/NH4223NZ-L57.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Bio-Collagen Deep Hydration Mask](https://terezandhonor.com/products/glass-skin-collagen-face-mask) | Falta una foto autorizada para republicación. |
+| SmartBuyGlasses | [Nike RAVE P FD1849 Polarized Sunglasses](https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Nike/Nike-RAVE-P-FD1849-Polarized-013-628582.html) | Falta una foto autorizada para republicación. |
+| Adidas | [Campus 00s Shoes](https://www.adidas.mx/tenis-campus-00s/KH9772.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Vitamin C + Niacinamide Eye Gel Patch](https://terezandhonor.com/products/vitamin-c-niacinamide-eye-gel-patch) | Falta una foto autorizada para republicación. |
+| Adidas | [SL 72 RS Shoes](https://www.adidas.mx/tenis-sl-72-rs/IG2132.html) | Falta una foto autorizada para republicación. |
+| SmartBuyGlasses | [Ray-Ban Meta Wayfarer Gen 2 RW4012 Sunglasses](https://www.lentesworld.com.mx/lentes-de-sol-de-diseno/Ray-Ban-Meta/Ray-Ban-Meta-RW4012-Wayfarer-Gen-2-601-71-734655.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Collagen Multi-Peptide Eye Gel Patch](https://terezandhonor.com/products/peptide-collagen-eye-gel-patch) | Falta una foto autorizada para republicación. |
+| Adidas | [Japan Shoes](https://www.adidas.mx/tenis-japan/KK4976.html) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Collagen Overnight Wrapping Mask](https://terezandhonor.com/products/collagen-overnight-wrapping-mask) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Rapid Anti-Aging Eye Cream](https://terezandhonor.com/products/rapid-anti-aging-eye-cream) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Enhancing Eyebrow Serum](https://terezandhonor.com/products/eyebrow-growth-serum-thicker-brows) | Falta una foto autorizada para republicación. |
+| Terez & Honor | [Enhancing Eyelash & Brow Serum](https://terezandhonor.com/products/natural-eyelash-serum-brow-enhancer-longer-thicker-lashes) | Falta una foto autorizada para republicación. |
+| Lacoste | [Cartera Mediana de Piel FG para Hombre · NH1112FG](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dw374cd7d1/NH1112FG_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |
+| Lacoste | [Cinturón de Piel para Hombre · RC4082](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dwe85f3f36/RC4082_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |
+| Lacoste | [Neceser Neocroc · NU5089NE](https://imagena1.lacoste.com/dw/image/v2/AAUP_PRD/on/demandware.static/-/Sites-master/default/dw8c98491f/NU5089NE_000_24.jpg) | La descarga de la foto aprobada devuelve HTTP 403 en el CDN norteamericano y en el británico. |

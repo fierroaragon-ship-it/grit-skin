@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { categories, products, resolvePage } from '../src/data/catalog.js';
+import { categories, products, publicProducts, resolvePage } from '../src/data/catalog.js';
 
 test('compact listings, distinct category guides and internal destinations in both languages', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false } });
@@ -18,7 +18,7 @@ test('compact listings, distinct category guides and internal destinations in bo
       const pages = new Map(['/', '/tienda', ...categories.map(c => `/${c.id}`), ...products.map(p => `/producto/${p.slug}`), '/rutinas-y-guias', '/hamburgueso', '/sobre-gritskin'].map(path => [path, render(path)]));
       for (const path of ['/', '/tienda', ...categories.map(category => `/${category.id}`)]) {
         const html = pages.get(path);
-        const expected = products.filter(product => ['/', '/tienda', `/${product.category}`].includes(path));
+        const expected = publicProducts.filter(product => ['/', '/tienda', `/${product.category}`].includes(path));
         assert.equal((html.match(/class="product-card(?: text-product-card)?"/g) || []).length, expected.length, path);
         assert.ok(!html.includes('class="dermforce-feature"'), 'full descriptions stay on detail pages');
         assert.ok(!html.includes('class="product-editorial"'));
@@ -58,6 +58,14 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.equal(guides.size, 3);
       for (const product of products) {
         const detail = pages.get(`/producto/${product.slug}`);
+        if (!publicProducts.includes(product)) {
+          assert.ok(detail.includes('class="section not-found"'));
+          assert.ok(!detail.includes(`id="${product.slug}"`));
+          for (const path of ['/', '/tienda', `/${product.category}`]) {
+            assert.ok(!pages.get(path).includes(`href="/producto/${product.slug}"`));
+          }
+          continue;
+        }
         if (product.photos.length) {
           assert.ok(detail.includes('class="dermforce-feature"'));
           assert.ok(detail.includes('class="product-editorial"'));

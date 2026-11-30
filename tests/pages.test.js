@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { createServer } from 'vite';
-import { products } from '../src/data/catalog.js';
+import { publicProducts as products } from '../src/data/catalog.js';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 

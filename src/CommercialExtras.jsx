@@ -11,9 +11,13 @@ const affiliateBrands = [
   { name: 'Simbye' },
   { name: 'WAU' },
   { name: 'Lapert' },
-  { name: 'Travik', src: '/images/travik-logo.png', width: 723, height: 584 },
+  { name: 'Travik' },
   { name: 'Temu', src: '/images/temu-official-logo.png', width: 125, height: 125 },
 ];
+
+function TravikWordmark() {
+  return <strong className="travik-wordmark" aria-label="Travik">Trav<i>i</i>k</strong>;
+}
 
 export function AffiliateRibbon({ lang }) {
   const [paused, setPaused] = useState(false);
@@ -23,7 +27,7 @@ export function AffiliateRibbon({ lang }) {
       <div className={paused ? 'affiliate-ribbon-track is-paused' : 'affiliate-ribbon-track'}>
         {[false, true].map(copy => <ul key={String(copy)} aria-hidden={copy || undefined}>
           {affiliateBrands.map(({ name, src, width, height }) => <li key={name}>
-            {src ? <img src={src} alt={copy ? '' : name} width={width} height={height} /> : <span>{name}</span>}
+            {name === 'Travik' ? <TravikWordmark /> : src ? <img src={src} alt={copy ? '' : name} width={width} height={height} /> : <span>{name}</span>}
           </li>)}
         </ul>)}
       </div>
@@ -43,7 +47,7 @@ const travel = [
 ];
 
 const travelCards = [
-  { title: 'Travik', es: 'Compara opciones y organiza tu próximo viaje en nuestra plataforma.', en: 'Compare options and plan your next trip on our platform.', logo: '/images/travik-logo.png', links: [{ name: { es: 'Explorar Travik', en: 'Explore Travik' }, url: { es: 'https://travik.app', en: 'https://travik.app' } }] },
+  { title: 'Travik', es: 'Compara opciones y organiza tu próximo viaje en nuestra plataforma.', en: 'Compare options and plan your next trip on our platform.', featured: true, links: [{ name: { es: 'Explorar Travik', en: 'Explore Travik' }, url: { es: 'https://travik.app', en: 'https://travik.app' } }] },
   { title: 'Simbye', es: 'Consulta planes eSIM para Europa, el Sudeste Asiático o varios destinos.', en: 'Browse eSIM plans for Europe, Southeast Asia or multiple destinations.', links: travel.slice(0, 3) },
   { title: 'Xcaret', es: 'Consulta las promociones para visitar sus parques y experiencias en México.', en: 'Browse offers for its parks and experiences in Mexico.', links: [travel[3]] },
   { title: 'Temptation', es: 'Explora las ofertas del resort Temptation en Cancún.', en: 'Explore offers at the Temptation resort in Cancún.', links: [travel[4]] },
@@ -53,10 +57,9 @@ const travelCards = [
 export function TravelOffers({ lang }) {
   return <section className="section travel-offers" aria-labelledby="travel-title">
     <h2 id="travel-title">{lang === 'es' ? 'Conectividad y viajes' : 'Connectivity and travel'}</h2>
-    <div className="travel-grid">{travelCards.map(card => <article key={card.title} className={card.logo ? 'travel-card travel-feature' : 'travel-card'}>
-      {card.logo && <img src={card.logo} alt="" width="723" height="584" loading="lazy" />}
+    <div className="travel-grid">{travelCards.map(card => <article key={card.title} className={card.featured ? 'travel-card travel-feature' : 'travel-card'}>
       <div>
-        <h3>{card.title}</h3>
+        <h3>{card.featured ? <TravikWordmark /> : card.title}</h3>
         <p>{card[lang]}</p>
         <div className="travel-actions">{card.links.map(item =>
           <a key={item.url.en} className="button primary" href={item.url[lang]} target="_blank" rel="noopener noreferrer">{item.name[lang]} <span aria-hidden="true">↗</span></a>

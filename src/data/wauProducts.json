@@ -1,0 +1,406 @@
+[
+  {
+    "slug": "wau-hige",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "HIGE · Afeitadora eléctrica compacta",
+      "en": "HIGE · Compact electric shaver"
+    },
+    "officialName": "HIGE - COMPACT ELECTRIC SHAVER",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fhige-compact-electric-shaver",
+    "destination": "https://wauglobal.com/products/hige-compact-electric-shaver",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "111.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-hige.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/HIGE-COMPACT-ELECTRIC-SHAVER.webp?v=1780315416",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "HIGE · Afeitadora eléctrica compacta",
+          "en": "HIGE · Compact electric shaver"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "66.60",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-hige-pro",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "HIGE PRO · Recortadora 6 en 1",
+      "en": "HIGE PRO · 6-in-1 trimmer"
+    },
+    "officialName": "HIGE PRO - UNIVERSAL 6-IN-1 TRIMMER",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fhige-pro-universal-6-in-1-trimmer",
+    "destination": "https://wauglobal.com/products/hige-pro-universal-6-in-1-trimmer",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "129.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-hige-pro.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/HIGE-PRO-UNIVERSAL-6-IN-1-TRIMMER.webp?v=1780314679",
+        "width": 810,
+        "height": 818,
+        "alt": {
+          "es": "HIGE PRO · Recortadora 6 en 1",
+          "en": "HIGE PRO · 6-in-1 trimmer"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "90.30",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-led-patches",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "LED PATCHES · Parches LED para cuidado facial",
+      "en": "LED PATCHES · LED patches for facial care"
+    },
+    "officialName": "LED PATCHES - Facial skin care",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fled-patches-facial-skin-care",
+    "destination": "https://wauglobal.com/products/led-patches-facial-skin-care",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "95.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-led-patches.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/LEDPATCH_3.webp?v=1790587896",
+        "width": 2000,
+        "height": 2000,
+        "alt": {
+          "es": "LED PATCHES · Parches LED para cuidado facial",
+          "en": "LED PATCHES · LED patches for facial care"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "wau-ren",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "REN · Espátula facial ultrasónica",
+      "en": "REN · Ultrasonic facial scrubber"
+    },
+    "officialName": "REN - Ultrasonic Facial Scrubber",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fren-ultrasonic-facial-scrubber",
+    "destination": "https://wauglobal.com/products/ren-ultrasonic-facial-scrubber",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "187.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-ren.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/Ultrasonic-skin-scrubber.webp?v=1779979067",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "REN · Espátula facial ultrasónica",
+          "en": "REN · Ultrasonic facial scrubber"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "121.55",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-ai-new",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "AI NEW · Dispositivo para el contorno de ojos",
+      "en": "AI NEW · Eye-area care device"
+    },
+    "officialName": "AI NEW - DEVICE FOR THE SKIN AROUND THE EYES",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fai-new-device-for-the-skin-around-the-eyes",
+    "destination": "https://wauglobal.com/products/ai-new-device-for-the-skin-around-the-eyes",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "221.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-ai-new.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/AI-NEW.webp?v=1780315938",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "AI NEW · Dispositivo para el contorno de ojos",
+          "en": "AI NEW · Eye-area care device"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "176.80",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-mio2-new",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "MIO2 NEW · Masajeador facial de microcorriente",
+      "en": "MIO2 NEW · Microcurrent facial massager"
+    },
+    "officialName": "MIO2 NEW - MICROCURRENT MASSAGER",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fmio2-new-microcurrent-massager-face-body",
+    "destination": "https://wauglobal.com/products/mio2-new-microcurrent-massager-face-body",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "222.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-mio2-new.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/MIO2-NEW.webp?v=1780316040",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "MIO2 NEW · Masajeador facial de microcorriente",
+          "en": "MIO2 NEW · Microcurrent facial massager"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "177.60",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-led-mask-1-0",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "LED MASK 1.0 · Máscara facial LED",
+      "en": "LED MASK 1.0 · LED face mask"
+    },
+    "officialName": "LED MASK 1.0",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fled-mask-1-0",
+    "destination": "https://wauglobal.com/products/led-mask-1-0",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "351.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-led-mask-1-0.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/Led-mask-1.webp?v=1780311294",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "LED MASK 1.0 · Máscara facial LED",
+          "en": "LED MASK 1.0 · LED face mask"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "263.25",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-led-mask-3-0",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "skin-care",
+    "name": {
+      "es": "LED MASK 3.0 · Máscara facial LED inalámbrica",
+      "en": "LED MASK 3.0 · Wireless LED face mask"
+    },
+    "officialName": "LED MASK 3.0 — wireless 3D mask for phototherapy",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fled-mask-3-0",
+    "destination": "https://wauglobal.com/products/led-mask-3-0",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "825.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-led-mask-3-0.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/Wireless-led-mask.webp?v=1779978270",
+        "width": 2000,
+        "height": 1333,
+        "alt": {
+          "es": "LED MASK 3.0 · Máscara facial LED inalámbrica",
+          "en": "LED MASK 3.0 · Wireless LED face mask"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "660.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-atama",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "ATAMA · Masajeador para cuero cabelludo",
+      "en": "ATAMA · Scalp massager"
+    },
+    "officialName": "ATAMA - SCALP MASSAGER FOR HAIR GROWTH STIMULATION AND SCALP CARE",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fatama",
+    "destination": "https://wauglobal.com/products/atama",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "351.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-atama.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/ATAMA.webp?v=1780322932",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "ATAMA · Masajeador para cuero cabelludo",
+          "en": "ATAMA · Scalp massager"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "280.80",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-kio",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "KIO · Masajeador corporal",
+      "en": "KIO · Body massager"
+    },
+    "officialName": "KIO - BODY MASSAGER AND MYOSTIMULATOR",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fkio-body-massager-and-myostimulator",
+    "destination": "https://wauglobal.com/products/kio-body-massager-and-myostimulator",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "467.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-kio.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/KIO-BODY-MASSAGER-AND-MYOSTIMULATOR.webp?v=1781772037",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "KIO · Masajeador corporal",
+          "en": "KIO · Body massager"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "303.55",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-miga-black",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "MIGA BLACK · Irrigador bucal",
+      "en": "MIGA BLACK · Oral irrigator"
+    },
+    "officialName": "MIGA BLACK - ORAL IRRIGATOR",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fmiga-black-oral-irrigator",
+    "destination": "https://wauglobal.com/products/miga-black-oral-irrigator",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "117.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-miga-black.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/ORAL-IRRIGATOR.webp?v=1781772019",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "MIGA BLACK · Irrigador bucal",
+          "en": "MIGA BLACK · Oral irrigator"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "87.75",
+      "currency": "USD"
+    }
+  },
+  {
+    "slug": "wau-mori-black-new",
+    "brand": "WAU",
+    "store": "WAU",
+    "category": "grooming",
+    "name": {
+      "es": "MORI BLACK NEW · Cepillo dental sónico",
+      "en": "MORI BLACK NEW · Sonic toothbrush"
+    },
+    "officialName": "MORI BLACK NEW - SONIC TOOTHBRUSH",
+    "url": "https://www.awin1.com/cread.php?awinmid=124878&awinaffid=3132227&ued=https%3A%2F%2Fwauglobal.com%2Fproducts%2Fmori-black-new-sonic-toothbrush",
+    "destination": "https://wauglobal.com/products/mori-black-new-sonic-toothbrush",
+    "sponsored": true,
+    "feedPrice": {
+      "amount": "116.00",
+      "currency": "USD"
+    },
+    "photos": [
+      {
+        "src": "/images/awin/wau-mori-black-new.webp",
+        "source": "https://cdn.shopify.com/s/files/1/0926/1137/9507/files/MORI-BLACK-NEW.webp?v=1781772017",
+        "width": 1320,
+        "height": 1333,
+        "alt": {
+          "es": "MORI BLACK NEW · Cepillo dental sónico",
+          "en": "MORI BLACK NEW · Sonic toothbrush"
+        }
+      }
+    ],
+    "feedSalePrice": {
+      "amount": "81.20",
+      "currency": "USD"
+    }
+  }
+]

@@ -18,7 +18,7 @@ test('compact listings, distinct category guides and internal destinations in bo
       const pages = new Map(['/', '/tienda', ...categories.map(c => `/${c.id}`), ...products.map(p => `/producto/${p.slug}`), '/rutinas-y-guias', '/hamburgueso', '/sobre-gritskin'].map(path => [path, render(path)]));
       for (const path of ['/', '/tienda', ...categories.map(category => `/${category.id}`)]) {
         const html = pages.get(path);
-        const expected = publicProducts.filter(product => ['/', '/tienda', `/${product.category}`].includes(path));
+        const expected = publicProducts.filter(product => ['/tienda', `/${product.category}`].includes(path) || (path === '/' && ['skin-care', 'mens-essentials'].includes(product.category)));
         assert.equal((html.match(/class="product-card(?: text-product-card)?"/g) || []).length, expected.length, path);
         assert.ok(!html.includes('class="dermforce-feature"'), 'full descriptions stay on detail pages');
         assert.ok(!html.includes('class="product-editorial"'));
@@ -33,9 +33,10 @@ test('compact listings, distinct category guides and internal destinations in bo
       assert.ok(hero.includes(lang === 'es' ? 'TU CARA' : 'YOUR FACE'));
       assert.ok(hero.includes(lang === 'es' ? 'Ver cuidado facial' : 'Shop facial care'));
       assert.ok(hero.includes('href="#catalogo"'));
-      for (const product of publicProducts.filter(product => product.category === 'skin-care')) {
+      for (const product of publicProducts.filter(product => product.category === 'skin-care' && product.brand === 'Terez & Honor')) {
         assert.ok(hero.includes(product.photos[0].src));
       }
+      assert.ok(!hero.includes('/images/awin/wau-'));
       const ride = home.match(/<section class="moto-belt"[\s\S]*?<\/section>/)[0];
       assert.ok(ride.includes('href="/hamburgueso"'));
       assert.ok(ride.includes('aria-controls="moto-track"'));

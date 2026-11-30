@@ -47,7 +47,7 @@ test('need shortcuts require supporting products and are scoped by category', ()
 });
 
 test('expanded catalog has distinct products and preserves official destinations', () => {
-  const imported = products.filter(product => product.feedPrice);
+  const imported = products.filter(product => product.feedPrice && product.brand !== 'WAU');
   assert.equal(imported.length, 50);
   assert.equal(imported.filter(product => product.type === 'eyewear').length, 8);
   assert.equal(new Set(imported.map(product => product.url)).size, imported.length);
@@ -61,7 +61,7 @@ test('expanded catalog has distinct products and preserves official destinations
   const cosmetics = products.filter(product => product.category === 'skin-care' &&
     product.photos[0]?.src.startsWith('/images/') && externalUrl(product.url));
   assert.deepEqual(publicProducts.slice(0, cosmetics.length), cosmetics);
-  const rotation = publicProducts.slice(cosmetics.length);
+  const rotation = publicProducts.slice(cosmetics.length).filter(product => product.brand !== 'WAU');
   assert.equal(rotation.length, 10);
   assert.equal(rotation.filter(product => product.brand === 'Adidas').length, 5);
   assert.equal(rotation.filter(product => product.type === 'eyewear').length, 5);
@@ -76,7 +76,7 @@ test('expanded catalog has distinct products and preserves official destinations
     assert.equal(url.protocol, 'https:');
     if (product.sponsored) {
       assert.equal(url.hostname, 'www.awin1.com');
-      if (product.feedPrice) {
+      if (product.feedPrice && product.brand !== 'WAU') {
         assert.equal(url.pathname, '/pclick.php');
         assert.equal(url.searchParams.get('a'), '3132227');
         assert.ok(url.searchParams.get('p'));
@@ -91,5 +91,24 @@ test('expanded catalog has distinct products and preserves official destinations
   }
   for (const [query, lang] of [['calzado', 'es'], ['footwear', 'en']]) {
     assert.ok(filterProducts(publicProducts, { query }, lang).some(product => product.type === 'shoes'));
+  }
+});
+
+test('WAU publishes the selected products with original affiliate destinations and USD', () => {
+  const facial = ['led-patches', 'ren', 'ai-new', 'mio2-new', 'led-mask-1-0', 'led-mask-3-0'];
+  const personal = ['hige', 'hige-pro', 'atama', 'kio', 'miga-black', 'mori-black-new'];
+  const wau = publicProducts.filter(product => product.brand === 'WAU');
+  assert.equal(wau.length, 12);
+  for (const [category, slugs] of [['skin-care', facial], ['grooming', personal]]) {
+    assert.deepEqual(wau.filter(product => product.category === category).map(product => product.slug), slugs.map(slug => `wau-${slug}`));
+  }
+  for (const product of wau) {
+    assert.equal(product.feedPrice.currency, 'USD');
+    if (product.feedSalePrice) assert.equal(product.feedSalePrice.currency, 'USD');
+    const link = new URL(product.url);
+    assert.equal(link.searchParams.get('awinmid'), '124878');
+    assert.equal(link.searchParams.get('awinaffid'), '3132227');
+    assert.equal(link.searchParams.get('ued'), product.destination);
+    assert.match(product.photos[0].source, /^https:\/\/cdn\.shopify\.com\//);
   }
 });

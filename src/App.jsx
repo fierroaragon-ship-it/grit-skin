@@ -361,7 +361,7 @@ export default function App() {
         <Welcome lang={lang} />
         <section className="section home-style" aria-labelledby="home-style-title">
           <h2 id="home-style-title">{lang === 'es' ? 'Y el estilo también cuenta.' : 'And style matters too.'}</h2>
-          <div className="product-grid">{publicProducts.filter(product => product.category !== 'skin-care').map(product => <ProductCard key={product.slug} product={product} lang={lang} t={t} compact />)}</div>
+          <div className="product-grid">{publicProducts.filter(product => product.category === 'mens-essentials').map(product => <ProductCard key={product.slug} product={product} lang={lang} t={t} compact />)}</div>
         </section>
         <AffiliateRibbon lang={lang} />
         <TravelOffers lang={lang} />

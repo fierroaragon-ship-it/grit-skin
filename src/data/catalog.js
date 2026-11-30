@@ -1,6 +1,7 @@
 import { accessoryProducts } from './accessoryProducts.js';
 import { commercialProducts } from './commercialProducts.js';
 import { mergeAwinCatalog } from './awinCatalog.js';
+import wauProducts from './wauProducts.json' with { type: 'json' };
 
 export const categories = [
   { id: 'skin-care', name: 'Skin Care', number: '01', image: '/images/categories/skin-care.png', imageWidth: 1451, imageHeight: 1084, imageAlt: { es: 'Envases sin marca para ilustrar el cuidado facial', en: 'Unbranded containers illustrating facial care' }, description: { es: 'El cuidado diario empieza por tu piel.', en: 'Everyday care starts with your skin.' } },
@@ -230,7 +231,22 @@ export const products = mergeAwinCatalog([
     }
   },
   ...accessoryProducts,
-  ...commercialProducts
+  ...commercialProducts,
+  ...wauProducts.map(product => {
+    const facial = product.category === 'skin-care';
+    const device = facial
+      ? { es: 'Dispositivo de cuidado facial', en: 'Facial care device' }
+      : { es: 'Dispositivo de cuidado personal', en: 'Personal care device' };
+    return {
+      ...product,
+      kicker: device,
+      hook: device,
+      description: { es: 'Consulta la ficha oficial en WAU.', en: 'See the official listing at WAU.' },
+      features: { es: [], en: [] },
+      ctaLabel: { es: 'Ver en WAU', en: 'View at WAU' },
+      needs: [{ id: facial ? 'dispositivos-faciales' : 'dispositivos-personales', label: device }],
+    };
+  })
 ]);
 // Rotate the storefront by slug while retaining the full catalog and image library.
 const commercialRotation = [
@@ -254,6 +270,7 @@ const readyBySlug = new Map(readyProducts.map(product => [product.slug, product]
 export const publicProducts = [
   ...readyProducts.filter(product => product.category === 'skin-care'),
   ...commercialRotation.map(slug => readyBySlug.get(slug)).filter(Boolean),
+  ...readyProducts.filter(product => product.brand === 'WAU' && product.category === 'grooming'),
 ];
 
 export const host = {
